@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Walid Sherif — Renewable Energy & Power Systems Engineer
-description: Walid Sherif — power-systems analysis, grid integration, grid-aware data-center placement research (2,891-bus Virginia network, 1,258.8 MW allocation), optimization (MINLP, GA/PSO), power electronics, and computational engineering.
+description: Walid Sherif — power-system analysis, AC-constrained data-center siting, load-dependent regional network models, mixed-integer optimization, and a manuscript submitted to IEEE PESGM 2027.
 ---
 
 <section class="hero">
@@ -125,9 +125,10 @@ description: Walid Sherif — power-systems analysis, grid integration, grid-awa
           My core research asks one question at increasing scale: where can large data-center loads be
           connected to a power grid without violating voltage and thermal limits? It progressed from a
           50 MW-class load on the IEEE 33-bus and IEEE 118-bus test systems, through GA/PSO
-          metaheuristics and stochastic problem formulations, to a mixed-integer nonlinear optimization
-          of 13 candidate data-center sites on a 2,891-bus Virginia transmission network — validated
-          with AC power flow and N-1 contingency analysis.
+          metaheuristics and stochastic problem formulations, to AC-constrained siting on a 10,405-bus
+          regional model of a 70,000-bus synthetic interconnection. Our latest work combines
+          load-dependent boundary modeling, mixed-integer optimization, and full-network
+          AC validation, and has been submitted to IEEE PESGM 2027.
         </p>
 
         <p>
@@ -161,7 +162,7 @@ description: Walid Sherif — power-systems analysis, grid integration, grid-awa
           <div class="quick-fact">
             <span class="quick-fact__label">Largest Study</span>
             <span class="quick-fact__value">
-              2,891-bus Virginia network — 1,258.8 MW placed
+              10,405-bus regional model — validated against a 70,000-bus synthetic network
             </span>
           </div>
 
@@ -216,8 +217,8 @@ description: Walid Sherif — power-systems analysis, grid integration, grid-awa
       <article class="focus-card">
         <h3>Optimization</h3>
         <p>
-          GA, PSO, stochastic formulations, and mixed-integer nonlinear optimization with SOC
-          relaxations.
+          Sensitivity-based mixed-integer optimization with AC feedback, GA/PSO,
+          stochastic formulations, and conic relaxations.
         </p>
       </article>
 
@@ -236,300 +237,146 @@ description: Walid Sherif — power-systems analysis, grid integration, grid-awa
 
 <section id="research" class="section">
   <div class="container">
-
     <div class="section-heading">
-      <p class="section-kicker">Flagship Research</p>
-
-      <h2>
-        Grid-Aware Data-Center Placement on the Virginia Power Network
-      </h2>
-
+      <p class="section-kicker">Power Systems Research · Submitted Manuscript</p>
+      <h2>Grid-Aware Data-Center Placement on the Virginia Power Network</h2>
       <p class="section-intro">
-        Large-scale data-center allocation on a 2,891-bus, 1,833-line Virginia electrical network,
-        formulated as a mixed-integer nonlinear planning problem and solved through hierarchical
-        MILP/MISOCP decomposition, with full AC power-flow and N-1 contingency validation.
+        AC-constrained siting on a 10,405-bus regional model of a 70,000-bus synthetic
+        Eastern Interconnection, combining load-dependent boundary modeling,
+        mixed-integer optimization, and full-network AC validation.
       </p>
     </div>
 
-
     <div class="research-headline">
-
       <div class="research-statement">
-
-        <h3>
-          From a 50 MW load to a 2,891-bus transmission network
-        </h3>
-
+        <h3>AC-Constrained Data-Center Siting Using Load-Dependent Regional Network Models:
+          A Synthetic Virginia Study</h3>
+        <p><strong>Co-authored with Tarek Hany and Dr. Alaa Selim.</strong></p>
+        <p><strong>Status:</strong> Submitted to the
+          <em>2027 IEEE Power &amp; Energy Society General Meeting (PESGM)</em>.</p>
         <p>
-          Large data-center developments introduce substantial new electrical demand, making siting
-          and grid-feasibility decisions increasingly important at transmission scale. Connecting
-          large facilities can affect voltage and line loading; allocating demand across thirteen
-          candidate sites becomes a mixed-integer nonlinear planning problem with discrete siting
-          decisions, continuous MW/MVAr allocations, and nonlinear AC power-flow physics.
+          Our study examines where large data-center requests can connect while respecting
+          AC voltage and thermal limits. The regional model retains the physical network
+          around Virginia and represents the omitted interconnection through boundary
+          injections that respond to both the amount and location of added load.
         </p>
-
         <p>
-          The final workflow couples a SCIP assignment MILP with a second-order-cone (SOC)
-          branch-flow optimization per electrical island, then accepts no result until it passes
-          full AC power-flow validation in pandapower and a 225-contingency N-1 study.
+          Sensitivity-based mixed-integer optimization proposes placements; iterative
+          AC power-flow feedback corrects them, and full-network checks establish
+          the reported intact-system feasibility.
         </p>
-
+        <a class="btn btn-secondary" href="{{ '/projects/virginia-grid-datacenters/' | relative_url }}">
+          Read the research overview
+        </a>
       </div>
 
-
       <div class="metric-grid">
-
         <div class="metric-card">
-          <span class="metric-card__value">1,258.8 MW</span>
-          <span class="metric-card__label">
-            Final source-constrained allocation
-          </span>
+          <span class="metric-card__value">719.55 MW</span>
+          <span class="metric-card__label">Main placement, AC-feasible on both networks under modeled intact-system limits</span>
         </div>
-
         <div class="metric-card">
-          <span class="metric-card__value">2,891</span>
-          <span class="metric-card__label">
-            Network buses
-          </span>
+          <span class="metric-card__value">10,405</span>
+          <span class="metric-card__label">Buses in the regional model</span>
         </div>
-
         <div class="metric-card">
-          <span class="metric-card__value">1,833</span>
-          <span class="metric-card__label">
-            Network lines
-          </span>
+          <span class="metric-card__value">70,000</span>
+          <span class="metric-card__label">Buses in the full synthetic interconnection</span>
         </div>
-
         <div class="metric-card">
-          <span class="metric-card__value">13</span>
-          <span class="metric-card__label">
-            Candidate sites studied
-          </span>
+          <span class="metric-card__value">99.3%</span>
+          <span class="metric-card__label">Hosting-capacity accuracy in the main comparison</span>
         </div>
-
         <div class="metric-card">
-          <span class="metric-card__value">225</span>
-          <span class="metric-card__label">
-            N-1 contingencies — 0 new violations
-          </span>
+          <span class="metric-card__value">~8×</span>
+          <span class="metric-card__label">Faster individual AC power-flow evaluation</span>
         </div>
-
         <div class="metric-card">
-          <span class="metric-card__value">ρ = 1.0000</span>
-          <span class="metric-card__label">
-            SOC vs AC Spearman correlation
-          </span>
+          <span class="metric-card__value">+26.9%</span>
+          <span class="metric-card__label">Full-network hosting-limit gain with county-level siting flexibility</span>
         </div>
-
       </div>
     </div>
 
-
     <div class="research-layout">
-
       <div class="timeline-panel">
-
-        <h3>Research Journey</h3>
-
+        <h3>Research Workflow</h3>
         <ol class="timeline">
-
           <li class="timeline-item">
             <p class="timeline-stage">Stage 1</p>
-            <h3>50 MW Data Center — IEEE 33-Bus</h3>
-
+            <h3>Network Preparation and Regional Modeling</h3>
             <p>
-              Problem definition and feeder screening: power flow, 0.95–1.05 pu voltage constraints,
-              candidate-bus analysis, and electrical feasibility for large-load placement on the
-              33-bus distribution feeder.
+              Retain 2,134 Virginia buses and a 14-hop network buffer to form a regional
+              model with 10,405 buses and 13,895 branches. Derive load- and
+              location-dependent boundary injections from the full-network AC
+              power-flow Jacobian. Map requests from 23 counties and cities to
+              437 eligible connection buses.
             </p>
           </li>
-
-
           <li class="timeline-item">
             <p class="timeline-stage">Stage 2</p>
-            <h3>IEEE 118-Bus Transmission System</h3>
-
+            <h3>Mixed-Integer Optimization with AC Feedback</h3>
             <p>
-              Full enumeration of 118 candidate buses under voltage and line-loading limits, with
-              per-bus hosting-capacity sweeps up to 285.6 MW at the strongest bus.
+              Use a sensitivity-based mixed-integer linear program to select whole
+              requests and allocate their demand within permitted counties.
+              Finite-difference voltage and branch-flow sensitivities guide the search.
+              AC checks supply placement corrections, followed by local request swaps
+              around the best feasible solution.
             </p>
           </li>
-
-
-          <li class="timeline-item">
-            <p class="timeline-stage">Stage 3</p>
-            <h3>GA / PSO — Metaheuristic Optimization</h3>
-
-            <p>
-              Genetic Algorithm and Particle Swarm Optimization search for grid-feasible placement.
-              Both converge to the same bus as exhaustive enumeration — cross-validation, not a
-              global-optimality claim.
-            </p>
-          </li>
-
-
-          <li class="timeline-item">
-            <p class="timeline-stage">Stage 4</p>
-            <h3>PJM Stochastic Optimization</h3>
-
-            <p>
-              Extension from deterministic test cases toward uncertainty-aware planning motivated by
-              PJM-scale data-center growth — the formulation groundwork for large-scale allocation.
-            </p>
-          </li>
-
-
-          <li class="timeline-item">
-            <p class="timeline-stage">Stage 5</p>
-            <h3>Virginia Grid — 2,891 Buses / 1,833 Lines</h3>
-
-            <p>
-              Synthetic Virginia transmission network with NREL county-level data-center capacity data;
-              13 candidate sites totaling 11,559.4 MW; the network fragments into approximately
-              608 electrical islands.
-            </p>
-          </li>
-
-
-          <li class="timeline-item">
-            <p class="timeline-stage">Stage 6</p>
-            <h3>Mixed-Integer Nonlinear Planning — MILP / MISOCP Decomposition</h3>
-
-            <p>
-              Discrete site/island/bus/assignment decisions + continuous MW/MVAr allocation + nonlinear
-              AC power-flow physics form a large-scale mixed-integer nonlinear planning problem.
-              Solved by hierarchical decomposition — a global assignment MILP using SCIP via PySCIPOpt,
-              followed by an MISOCP per electrical island using a Jabr SOC branch-flow relaxation.
-              This is not a monolithic MINLP solver. Gurobi was evaluated but unavailable; the final
-              stack is open-source.
-            </p>
-          </li>
-
-
-          <li class="timeline-item">
-            <p class="timeline-stage">Stage 7</p>
-            <h3>AC + N-1 Validation</h3>
-
-            <p>
-              Optimization → candidate feasibility → AC power flow → voltage/line-loading checks →
-              final-placement validation → 225-contingency N-1 study. No optimization output was
-              accepted without passing the electrical validation checks.
-            </p>
-          </li>
-
-
           <li class="timeline-item timeline-item--final">
-            <p class="timeline-stage">Final Result</p>
-            <h3>1,258.8 MW Allocated</h3>
-
+            <p class="timeline-stage">Stage 3</p>
+            <h3>Validation on the Full Interconnection</h3>
             <p>
-              Under a source-constrained scenario, with no additional external import assumed,
-              the existing generation fleet supports 1,258.8 MW of the 11,559.4 MW requested
-              across 7 accepted sites, with zero new violations relative to the validated baseline.
+              Re-solve the accepted placement on the 70,000-bus network, compare hosting
+              limits, and identify binding voltage and thermal constraints. The main
+              719.55 MW placement satisfies modeled intact-system limits on both networks;
+              voltage at a distant 345-kV bus near Roanoke sets the principal limit.
             </p>
           </li>
-
         </ol>
       </div>
 
-
-      <div>
-
-        <div class="figure-grid" style="margin-top: 0;">
-
-          <figure class="figure-card figure-card--wide">
-
-            <img
-              src="{{ '/img/research/final-placement.png' | relative_url }}"
-              alt="Table of the final source-constrained placement: seven Virginia data-center sites with MW, MVAr, island, and bus assignments totaling 1,258.8 MW"
-              loading="lazy"
-              width="1548"
-              height="960"
-            >
-
-            <figcaption>
-              <strong>Final allocation.</strong>
-              Seven accepted sites under the source-constrained scenario, totaling 1,258.8 MW
-              with selected island and bus per site.
-            </figcaption>
-
-          </figure>
-
-
-          <figure class="figure-card">
-
-            <img
-              src="{{ '/img/research/voltage-profile.png' | relative_url }}"
-              alt="Voltage profile of the 2,891-bus Virginia network with all 13 data centers attached, against the 0.95 to 1.05 pu voltage band"
-              loading="lazy"
-              width="1548"
-              height="960"
-            >
-
-            <figcaption>
-              <strong>Voltage profile.</strong>
-              All 2,891 bus voltages with data centers attached, against the 0.95–1.05 pu band.
-            </figcaption>
-
-          </figure>
-
-
-          <figure class="figure-card">
-
-            <img
-              src="{{ '/img/research/n1-contingencies.png' | relative_url }}"
-              alt="Histogram of post-contingency maximum branch loading for 225 N-1 contingencies, all convergent with no new violations"
-              loading="lazy"
-              width="1548"
-              height="960"
-            >
-
-            <figcaption>
-              <strong>N-1 study.</strong>
-              225 contingencies, all convergent; worst loading 99.35%, no new violations.
-            </figcaption>
-
-          </figure>
-
-
-          <figure class="figure-card">
-
-            <img
-              src="{{ '/img/research/soc-vs-ac.png' | relative_url }}"
-              alt="Scatter plot of SOC-predicted losses against AC power-flow losses, with Spearman rho equal to 1.0000"
-              loading="lazy"
-              width="1548"
-              height="960"
-            >
-
-            <figcaption>
-              <strong>Surrogate validation.</strong>
-              SOC objective vs full AC power flow, ρ = 1.0000, maximum loss error 0.068%.
-            </figcaption>
-
-          </figure>
-
-
-          <figure class="figure-card">
-
-            <img
-              src="{{ '/img/research/island-assignment.png' | relative_url }}"
-              alt="Diagram showing hierarchical assignment from data-center site to feasible electrical island and candidate bus"
-              loading="lazy"
-              width="1548"
-              height="960"
-            >
-
-            <figcaption>
-              <strong>Hierarchical assignment.</strong>
-              Site → feasible island → candidate bus (Stage 1 MILP → Stage 2 MISOCP).
-            </figcaption>
-
-          </figure>
-
-        </div>
+      <div class="experience-list">
+        <article class="research-statement">
+          <h3>What the Study Shows</h3>
+          <p>
+            <strong>Regional-model fidelity:</strong> 99.3% hosting-capacity accuracy in
+            the main comparison, versus 56.9% with fixed boundary flows. A representative
+            AC evaluation takes 0.30 s on the regional network and 2.44 s on the full network.
+          </p>
+          <p>
+            <strong>Siting flexibility:</strong> scaling each placement to its first
+            full-network constraint raises the hosting limit from 572.8 MW for the
+            fixed current-site pattern to 727.0 MW for county-flexible siting.
+            These scaled limits are distinct from the accepted 719.55 MW placement.
+          </p>
+        </article>
+        <article class="research-statement">
+          <h3>Tools and Methods</h3>
+          <p>
+            Python, pandapower, HiGHS, MATPOWER-format network cases, and a sparse
+            Newton power-flow solver. Methods include Jacobian-based boundary
+            sensitivities, mixed-integer linear programming, finite-difference
+            approximation, AC feedback, and full-network validation.
+          </p>
+        </article>
+        <article class="research-statement">
+          <h3>Study Scope</h3>
+          <p>
+            Results describe spare capacity at a synthetic operating point, rather than
+            actual available interconnection capacity in Virginia. The main siting
+            problem evaluates intact-system operation; it does not impose N-1 security
+            or per-substation connection caps. A separate contingency screen examines
+            the limits of the regional approximation under outages.
+          </p>
+          <p>
+            The algorithm returns an AC-feasible placement without certifying global
+            optimality. Its tangent-model comparison is a numerical benchmark,
+            not a proven global upper bound.
+          </p>
+        </article>
       </div>
-
     </div>
   </div>
 </section>
@@ -1110,3 +957,4 @@ description: Walid Sherif — power-systems analysis, grid integration, grid-awa
   </div>
 
 </section>
+
