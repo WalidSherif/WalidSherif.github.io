@@ -12,13 +12,15 @@
       var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = dark ? "dark" : "light";
       document.documentElement.classList.add("js");
+      if (!location.hash || location.hash === "#top") document.documentElement.classList.add("at-start");
     })();
   </script>
   <title>{{ page.title | escape }}{% if page.url != "/" %} | Walid Sherif{% endif %}</title>
   {% seo title=false %}
-  <meta name="theme-color" content="#fcfcfa">
+  <meta name="theme-color" content="#fdfdfb">
   <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/motion.css' | relative_url }}">
   <script defer src="{{ '/assets/main.js' | relative_url }}"></script>
 </head>
 <body>
@@ -26,7 +28,10 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="{{ '/' | relative_url }}#top" aria-label="Walid Sherif, home">
-        <img src="{{ '/favicon.svg' | relative_url }}" width="46" height="38" alt="">
+        <svg class="brand-wave" viewBox="0 0 48 40" width="46" height="38" aria-hidden="true">
+          <circle cx="24" cy="20" r="18.5" fill="currentColor"/>
+          <path pathLength="1" d="M8 20h4c5.5 0 5.5-10 9-10s3.5 20 7 20 3.5-10 8-10h4" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        </svg>
         Walid Sherif
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Main">

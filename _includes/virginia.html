@@ -1,5 +1,50 @@
 <figure class="virginia">
   <div class="map-label"><span>Virginia</span> Grid schematic</div>
-  <img src="{{ '/img/research/virginia_outline.svg' | relative_url }}" width="550" height="242" alt="Virginia, with the limiting 345 kV bus near Roanoke marked. Network connections are schematic.">
+  <div class="map">
+    <img src="{{ '/img/research/virginia_outline.svg' | relative_url }}" width="562" height="254" alt="Virginia, with the limiting 345 kV bus near Roanoke marked. Network connections are schematic.">
+    <svg class="network" viewBox="-6 -6 562 254" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <!-- These lines and nodes are illustrative. The study identifies a voltage limit near Roanoke. -->
+    <g class="connections" stroke="#92d4ff" stroke-width="1.35">
+      <path pathLength="1" d="M44 226 108 212 150 199 176 207 207 184 245 179 263 140 312 102 355 22 385 43 414 51 418 72 375 88 340 118 357 171 407 159 440 148 464 177 486 206 443 219 411 205 407 159 375 88 385 43 340 118 312 102 295 169 245 179 178 182 150 199 149 222 207 184 222 216 245 179 295 203 295 169 340 118 407 159 486 206M355 22 375 88 312 102 263 140 340 118M295 169 357 171 344 213 295 203 222 216M411 205 357 171 375 88 440 148M108 212 149 222M414 51 375 88M178 182 207 184 263 140 295 169"/>
+    </g>
+    <g class="buses" fill="#fff" stroke="#285797" stroke-width="1.2">
+      <circle cx="44" cy="226" r="3.3"/>
+      <circle cx="108" cy="212" r="3.3"/>
+      <circle cx="150" cy="199" r="3.3"/>
+      <circle cx="176" cy="207" r="3.3"/>
+      <circle cx="207" cy="184" r="4.25"/>
+      <circle cx="263" cy="140" r="3.3"/>
+      <circle cx="312" cy="102" r="4.25"/>
+      <circle cx="355" cy="22" r="3.3"/>
+      <circle cx="385" cy="43" r="3.3"/>
+      <circle cx="414" cy="51" r="4.25"/>
+      <circle cx="418" cy="72" r="3.3"/>
+      <circle cx="375" cy="88" r="4.25"/>
+      <circle cx="340" cy="118" r="4.25"/>
+      <circle cx="357" cy="171" r="3.3"/>
+      <circle cx="407" cy="159" r="4.25"/>
+      <circle cx="440" cy="148" r="3.3"/>
+      <circle cx="464" cy="177" r="3.3"/>
+      <circle cx="486" cy="206" r="4.25"/>
+      <circle cx="443" cy="219" r="3.3"/>
+      <circle cx="411" cy="205" r="3.3"/>
+      <circle cx="295" cy="169" r="4.25"/>
+      <circle cx="178" cy="182" r="3.3"/>
+      <circle cx="149" cy="222" r="3.3"/>
+      <circle cx="222" cy="216" r="3.3"/>
+      <circle cx="295" cy="203" r="3.3"/>
+      <circle cx="344" cy="213" r="3.3"/>
+    </g>
+    <g class="roanoke" stroke="#ff9657">
+      <circle cx="245" cy="179" r="14" fill="#ee6612" fill-opacity=".3" stroke-width="1.2"/>
+      <path pathLength="1" d="M245 179 182 84H43" stroke-width="1.6"/>
+      <circle cx="245" cy="179" r="6.5" fill="#ff6f1a" stroke="white" stroke-width="2"/>
+    </g>
+    <g class="roanoke-label" font-family="Arial, sans-serif" fill="white" stroke="none">
+      <text x="44" y="50" font-size="20" font-weight="bold">Near Roanoke</text>
+      <text x="44" y="73" font-size="17" fill="#d9e7ff">345 kV bus</text>
+    </g>
+    </svg>
+  </div>
   <figcaption><span>70,000 buses</span><span>Full network</span><span>10,405 buses</span><span>Regional model</span></figcaption>
 </figure>

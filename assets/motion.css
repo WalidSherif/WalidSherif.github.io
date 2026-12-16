@@ -1,0 +1,86 @@
+/* Native page dissolves for same-origin navigation. Direct links work without the API. */
+@view-transition { navigation: auto }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s }
+  .theme-change::view-transition-old(root), .theme-change::view-transition-new(root) {
+    animation-duration: .38s; animation-timing-function: ease-in-out;
+  }
+
+  .theme-change :is(.btn, .header-contact, .site-nav a, .filters button, .project h3) { transition: none }
+
+  @keyframes lift {
+    from { opacity: .08; transform: translateY(14px) }
+    to { opacity: 1; transform: translateY(0) }
+  }
+  @keyframes ink-in { from { opacity: .12 } to { opacity: 1 } }
+  @keyframes trace { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+  @keyframes eclipse { from { transform: translate(104%, -34%) } }
+  @keyframes turn-in { from { transform: rotate(-65deg) scale(.7); opacity: .3 } }
+  @keyframes grow { from { transform: scaleX(0) } }
+  @keyframes dropdown { from { opacity: 0; transform: translateY(-8px) } }
+
+  /* Stagger the introduction only when arriving at the top. */
+  .at-start :is(.hero-copy > *, .case-intro > div) { animation: lift .6s var(--ease) backwards }
+  .at-start .hero-copy h1 { animation-delay: .05s }
+  .at-start .hero-copy .intro { animation-delay: .11s }
+  .at-start .hero-copy .actions { animation-delay: .17s }
+  .at-start .hero-meta { animation-delay: .23s }
+  .at-start .landscape { animation: ink-in .78s var(--ease) backwards }
+  .brand-wave path { stroke-dasharray: 1; animation: trace .66s ease-out }
+  .theme-toggle svg, .menu-toggle svg { animation: turn-in .29s var(--ease) }
+  .theme-change .moon::after { animation: eclipse .64s var(--ease) both }
+  .theme-toggle, .social a, .filters button, .site-nav a, .project h3 {
+    transition: background-color .21s, color .2s;
+  }
+  .social a svg, .header-contact svg, .footer-inner svg, .hero .btn svg { transition: transform .25s var(--ease) }
+  .social a:hover svg, .footer-inner a:hover svg { transform: translateY(-3px) }
+  .hero .primary:hover svg { transform: translateY(3px) }
+  .header-contact:hover svg { transform: translate(2px,-2px) }
+  .btn:active, .header-contact:active { transform: translateY(0) scale(.98) }
+  .more svg { transition: transform .3s var(--ease) }
+
+  /* A visible default keeps the site readable if observation is unavailable. */
+  .entered { animation: lift .53s var(--ease) backwards }
+  .virginia.entered { animation-name: ink-in }
+  .entered .connections path { stroke-dasharray: 1; animation: trace 1.3s ease-out backwards }
+  .entered .buses { animation: ink-in .62s .14s backwards }
+  .entered .roanoke path { stroke-dasharray: 1; animation: trace .46s .44s ease-out backwards }
+  .entered .roanoke-label { animation: ink-in .33s .7s backwards }
+  .entered .track span { transform-origin: left; animation: grow .72s .08s var(--ease) backwards }
+  .highlights[open] ul { animation: lift .28s var(--ease) }
+  .is-open.site-nav { animation: dropdown .23s var(--ease) }
+
+  /* These small, single-pass movements follow the subject of each drawing. */
+  @keyframes port { 40% { opacity: .18 } }
+  @keyframes pitch { 45% { rotate: -7deg } 75% { rotate: 1deg } }
+  @keyframes rotor { from { transform: rotate(9deg) } to { transform: rotate(129deg) } }
+  .gear-left, .gear-right { transition: transform .95s var(--ease) }
+  .gear-left { --angle: 36deg }
+  .gear-right { --angle: -55.3846deg }
+  .spinning .rotating-blades { animation: rotor 1.9s ease-in-out }
+  .project-link:is(:hover,:focus-visible,.in-view) :is(.gear-left,.gear-right) { transform: rotate(var(--angle)) }
+  .project-link:is(:hover,:focus-visible,.in-view) .aircraft {
+    transform-origin: 197px 103px; animation: pitch 1.16s ease-in-out;
+  }
+  .project-link:is(:hover,:focus-visible,.in-view) :is(.draw-trace, .ol-branches path) {
+    stroke-dasharray: 1; animation: trace .74s var(--ease) backwards;
+    animation-delay: calc(var(--d, 0) * .08s);
+  }
+  .project-link:is(:hover,:focus-visible,.in-view) .streamline {
+    stroke-dasharray: .13 .024; animation: trace 1.55s ease-out;
+  }
+  .project-link:is(:hover,:focus-visible,.in-view) .channel {
+    stroke: var(--orange); stroke-width: 3.5; stroke-dasharray: .17 .83; animation: trace 1.7s ease-in-out;
+  }
+  .project-link:is(:hover,:focus-visible,.in-view) .rack-ports circle { animation: port .88s ease-in-out }
+  .project-link:is(:hover,:focus-visible,.in-view) .rack-ports circle:nth-child(2) { animation-delay: .12s }
+  .project-link:is(:hover,:focus-visible,.in-view) .rack-ports circle:nth-child(3) { animation-delay: .24s }
+  .project-link:is(:hover,:focus-visible,.in-view) .rack-ports circle:nth-child(4) { animation-delay: .36s }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { animation: none !important; transition: none !important }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important; transition: none !important;
+  }
+}

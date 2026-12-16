@@ -26,37 +26,39 @@
   </defs>
   <path class="fine" d="m8 77 102 42-41 17m-62-21 61 25 37-15m55 43 74-31 46 19 84-35m-127-15 67 28 48-20 45 18M220 34l39-16 96 40m-65 50 47-20 55 23M45 50l65 27"/>
   <use href="#rack" x="103" y="47"/><use href="#rack" x="162" y="26"/><use href="#rack" x="221" y="47"/>
-  <g class="hot"><circle cx="69" cy="136" r="4"/><circle cx="280" cy="156" r="4"/><circle cx="337" cy="88" r="4"/><circle cx="259" cy="18" r="4"/></g>
+  <g class="hot rack-ports"><circle cx="69" cy="136" r="4"/><circle cx="280" cy="156" r="4"/><circle cx="337" cy="88" r="4"/><circle cx="259" cy="18" r="4"/></g>
 {% when "cad-project.md" %}
   <defs>
-    <g id="rotor">
-      <circle r="69" class="guide"/>
-      <path class="solid" d="M-2 0 -5 126H5L2 0"/>
-      <g transform="rotate(9)">
-        {% for blade in (0..2) %}
-          <g transform="rotate({{ blade | times: 120 }})">
-            <path class="solid" d="M-2 0Q-4-42 1-69Q4-62 6-16L2 0Z"/>
-            <path class="fine" d="M0-1 1-65"/>
-          </g>
-        {% endfor %}
-      </g>
-      <circle class="hot" r="5"/>
+    <g id="blades">
+      {% for blade in (0..2) %}
+        <g transform="rotate({{ blade | times: 120 }})">
+          <path class="solid" d="M-2 0Q-4-42 1-69Q4-62 6-16L2 0Z"/>
+          <path class="fine" d="M0-1 1-65"/>
+        </g>
+      {% endfor %}
     </g>
   </defs>
   <g class="fine" opacity=".6">
     <path d="M10 98H96Q128 98 154 73T216 48H390M-5 106H96Q128 106 154 81T216 56H335M42 114H96Q128 114 154 89T216 64H395M78 122H96Q128 122 154 97T216 72H370"/>
     <path d="M16 154Q116 127 199 148T399 146M4 165Q130 135 202 157T398 152"/>
   </g>
-  <use href="#rotor" transform="translate(88 109) scale(.46)"/>
-  <use href="#rotor" transform="translate(306 100) scale(.61) rotate(0)"/>
-  <use href="#rotor" transform="translate(191 83) scale(1.04)"/>
+  {% assign turbines = "88 109 .46|306 100 .61|191 83 1.04" | split: "|" %}
+  {% for turbine in turbines %}
+    {% assign pos = turbine | split: " " %}
+    <g transform="translate({{ pos[0] }} {{ pos[1] }}) scale({{ pos[2] }})">
+      <circle r="69" class="guide"/>
+      <path class="solid" d="M-2 0 -5 126H5L2 0"/>
+      <g class="rotating-blades" transform="rotate(9)"><use href="#blades"/></g>
+      <circle class="hot" r="5"/>
+    </g>
+  {% endfor %}
 {% when "power-electronics.md" %}
   <path class="guide" d="M0 37H400M0 90H400M0 143H400M40 20V160M200 20V160M360 20V160"/>
   <g id="positive-pulses">
     <path d="M40 90h4V37h2v53h12V37h5v53h10V37h8v53h7V37h11v53h5V37h13v53h4V37h14v53h5V37h11v53h7V37h8v53h10V37h5v53h12V37h2v53h5"/>
   </g>
   <use href="#positive-pulses" transform="rotate(180 200 90)"/>
-  <path class="signal" d="M0 121C41 102 73 41 120 41S231 139 280 139 359 78 400 59"/>
+  <path pathLength="1" class="signal draw-trace" d="M0 121C41 102 73 41 120 41S231 139 280 139 359 78 400 59"/>
   <circle cx="200" cy="90" r="4" class="hot"/>
 {% when "cold-plate.md" %}
   <path class="shade" d="m72 74 159-54 97 56v24l-159 55-97-57Z"/>
@@ -65,16 +67,16 @@
   <g transform="matrix(1 -.346 .76 .44 91 75)">
     <path class="fine" d="M0 0H139V105H0Z"/>
     <path stroke-width="6" d="M-15 11H114q16 0 16 11t-16 11H23Q8 33 8 44t15 11h91q16 0 16 11t-16 11H23Q8 77 8 88t15 11H155"/>
-    <path stroke-width="1.4" class="reverse" d="M-15 11H114q16 0 16 11t-16 11H23Q8 33 8 44t15 11h91q16 0 16 11t-16 11H23Q8 77 8 88t15 11H155"/>
+    <path pathLength="1" stroke-width="1.4" class="reverse channel" d="M-15 11H114q16 0 16 11t-16 11H23Q8 33 8 44t15 11h91q16 0 16 11t-16 11H23Q8 77 8 88t15 11H155"/>
   </g>
   <path class="signal" d="m25 106 43-15m-13-4 13 4-6 9M323 94l53-18-15-3m15 3-9 11"/>
 {% when "advanced-control.md" %}
   <path class="guide" d="M21 42H379M21 136H379M55 20V155M199 20V155M345 20V155"/>
   <path class="signal" stroke-dasharray="6 6" d="M15 136H55V42H199V136H345V42H399"/>
-  <path stroke-width="2.3" d="M15 136H55C79 136 69 27 103 27S131 46 151 46 163 42 199 42C222 42 218 151 248 151S276 131 299 131 314 136 345 136C371 136 361 27 396 27"/>
+  <path pathLength="1" class="draw-trace" stroke-width="2.3" d="M15 136H55C79 136 69 27 103 27S131 46 151 46 163 42 199 42C222 42 218 151 248 151S276 131 299 131 314 136 345 136C371 136 361 27 396 27"/>
   <circle class="hot" cx="103" cy="27" r="4"/><circle class="hot" cx="248" cy="151" r="4"/>
 {% when "power-system-analysis-tool.md" %}
-  <path d="M56 56H95M121 56H279M305 56H344M144 56V125H256V56M200 125V156M256 56H270V97"/>
+  <path class="draw-trace" pathLength="1" d="M56 56H95M121 56H279M305 56H344M144 56V125H256V56M200 125V156M256 56H270V97"/>
   <path stroke-width="4" d="M69 29V83M144 29V83M256 29V83M331 29V83M172 125H228"/>
   <g class="signal"><path d="m193 149 7 7 7-7m56-59 7 7 7-7"/></g>
   <g id="generator"><circle cx="38" cy="56" r="18"/><path d="M28 56c4-11 6-11 10 0s6 11 10 0"/><circle cx="102" cy="56" r="10"/><circle cx="114" cy="56" r="10"/></g>
@@ -82,8 +84,8 @@
 {% when "aerodynamics-project.md" %}
   <path d="M94 104C92 69 158 61 224 79L313 110Q194 91 134 111C111 119 96 118 94 104Z" class="shade"/>
   {% for line in (0..5) %}
-    <path class="fine" transform="translate(0 -{{ line | times: 9 }})" d="M0 91C70 90 83 55 163 60S308 100 400 98"/>
-    <path class="fine" transform="translate(0 {{ line | times: 9 }})" d="M0 105C66 104 108 130 157 115S309 121 400 118"/>
+    <path class="fine streamline" pathLength="1" transform="translate(0 -{{ line | times: 9 }})" d="M0 91C70 90 83 55 163 60S308 100 400 98"/>
+    <path class="fine streamline" pathLength="1" transform="translate(0 {{ line | times: 9 }})" d="M0 105C66 104 108 130 157 115S309 121 400 118"/>
   {% endfor %}
   <path class="signal" d="M32 87 58 81l-8-4m8 4-6 7M300 87l35 8-6-7m6 7-8 4"/>
 {% when "machine-design.md" %}
@@ -98,16 +100,26 @@
       <circle class="hot" r="5"/>
       {% for hole in (1..6) %}<circle transform="rotate({{ hole | times: 60 }})" cx="0" cy="29" r="7"/>{% endfor %}
     </g>
+    <g id="pinion">
+      <circle r="68" class="guide"/>
+      <circle r="60" class="shade"/>
+      {% for tooth in (1..13) %}<path class="solid" transform="rotate({{ tooth | times: 27.69230769 }})" d="M-10-57-7-72H7L10-57"/>{% endfor %}
+      <circle class="solid" r="41"/>
+      <circle r="16"/>
+      <circle class="hot" r="5"/>
+      {% for hole in (1..6) %}<circle transform="rotate({{ hole | times: 60 }})" cx="0" cy="29" r="7"/>{% endfor %}
+    </g>
   </defs>
-  <use href="#gear" x="155" y="97"/><use href="#gear" transform="translate(263 97) scale(.65) rotate(9)"/>
+  <g transform="translate(155 97)"><use class="gear-left" href="#gear"/></g>
+  <g transform="translate(263 97) scale(.65) rotate(13.846)"><use class="gear-right" href="#pinion"/></g>
 {% when "aircraft-pitch-control.md" %}
   <path d="M27 114H371" class="guide"/>
-  <g transform="rotate(-12 197 103)">
+  <g class="aircraft"><g transform="rotate(-12 197 103)">
     <path class="shade" d="m85 100-26-38h15l37 30h144q22 0 33 11c53 8 33 19-12 19H162Q62 114 75 101Z"/>
     <path class="solid" d="M211 105H178l-52 40h20ZM104 100H86L54 85H68Z"/>
     <path stroke-dasharray="3 7" stroke-width="4" d="M126 102H256"/>
     <path d="M265 98h14l10 7h-19Z"/>
-  </g>
+  </g></g>
   <path class="signal" d="M347 113 Q346 82 331 61l-2 11m2-11 11 4"/>
 {% when "dc-motor-torque-control.md" %}
   <g transform="translate(14 0)">
@@ -116,7 +128,7 @@
     <ellipse cx="103" cy="90" rx="23" ry="37" class="fine"/>
     <path d="M233 43a30 47 0 1 0 0 94M211 43a30 47 0 1 0 0 94"/>
     <path class="solid" d="M226 80h82c11 0 11 20 0 20h-82c-9 0-9-20 0-20Z"/>
-    <path class="signal" d="M291 127c-19 36-53-61-22-77 12-6 21 7 24 17l-9-5m9 5 3-12"/>
+    <path pathLength="1" class="signal draw-trace" d="M291 127c-19 36-53-61-22-77 12-6 21 7 24 17l-9-5m9 5 3-12"/>
     <path class="fine" d="M68 90H32M316 90H350M144 51h48M149 61h34M152 71h27M154 81h24M154 91h24M154 101h24M152 111h27M149 121h34M144 131h48"/>
   </g>
 {% endcase %}

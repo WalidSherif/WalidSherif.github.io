@@ -19,7 +19,10 @@ image: /img/power_grid.webp
         {% include social.html %}
       </div>
     </div>
-    <img class="landscape" src="{{ '/img/power_grid.webp' | relative_url }}" alt="" width="1536" height="1024" fetchpriority="high">
+    <div class="landscape" aria-hidden="true">
+      <img src="{{ '/img/power_grid.webp' | relative_url }}" alt="" width="1536" height="1024" fetchpriority="high">
+      <span class="moon"></span>
+    </div>
   </div>
 </section>
 

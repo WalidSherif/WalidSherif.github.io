@@ -5,18 +5,35 @@
   const menu = document.querySelector(".menu-toggle");
   const header = document.querySelector(".site-header");
 
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const compact = window.matchMedia("(max-width: 890px)");
+
   function updateTheme() {
     const dark = root.dataset.theme === "dark";
     theme.setAttribute("aria-pressed", String(dark));
     theme.title = dark ? "Use light mode" : "Use dark mode";
-    document.querySelector('meta[name="theme-color"]').content = dark ? "#0c1426" : "#fdfdfb";
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--paper").trim();
   }
 
   updateTheme();
-  theme.addEventListener("click", () => {
+  function switchTheme() {
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
     try { localStorage.setItem("theme", root.dataset.theme); } catch (error) {}
     updateTheme();
+  }
+
+  let themeTimer;
+  theme.addEventListener("click", () => {
+    if (reduced.matches || !document.startViewTransition) {
+      switchTheme();
+      return;
+    }
+    document.startViewTransition(() => {
+      root.classList.add("theme-change");
+      switchTheme();
+      clearTimeout(themeTimer);
+      themeTimer = setTimeout(() => root.classList.remove("theme-change"), 850);
+    });
   });
 
   function setMenu(open) {
@@ -37,23 +54,70 @@
       menu.focus();
     }
   });
-  window.matchMedia("(max-width: 890px)").addEventListener("change", () => setMenu(false));
+  compact.addEventListener("change", () => setMenu(false));
 
+  // Keep the marker in place as focus moves between links, and follow the
+  // section in view when the pointer leaves the navigation.
   const sections = [...nav.querySelectorAll("a")].map(link => ({
     link, section: document.getElementById(link.hash.slice(1))
   })).filter(item => item.section);
-  if (sections.length) {
-    const updateNavigation = () => {
-      const top = header.offsetHeight + 36;
-      for (const { link, section } of sections) {
-        const box = section.getBoundingClientRect();
-        if (box.top <= top && box.bottom > top && window.scrollY + window.innerHeight < root.scrollHeight - 1) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
+  let currentLink;
+  let hoveredLink;
+
+  function positionMarker() {
+    if (compact.matches) return;
+    const link = hoveredLink || nav.querySelector("a:focus-visible") || currentLink;
+    if (link) {
+      nav.style.setProperty("--mark-x", link.offsetLeft + "px");
+      nav.style.setProperty("--mark-width", link.offsetWidth + "px");
+    }
+    nav.style.setProperty("--mark-visible", link ? "1" : "0");
+  }
+
+  function updateNavigation() {
+    const top = header.offsetHeight + 36;
+    const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 1;
+    const next = !atEnd && sections.find(({ section }) => {
+      const box = section.getBoundingClientRect();
+      return box.top <= top && box.bottom > top;
+    });
+    const link = next ? next.link : null;
+    if (link !== currentLink) {
+      currentLink?.removeAttribute("aria-current");
+      currentLink = link;
+      currentLink?.setAttribute("aria-current", "location");
+      positionMarker();
+    }
+  }
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("pointerenter", event => {
+      if (event.pointerType === "touch") return;
+      hoveredLink = link;
+      positionMarker();
+    });
+  });
+  nav.addEventListener("pointerleave", () => { hoveredLink = null; positionMarker(); });
+  nav.addEventListener("focusin", positionMarker);
+  nav.addEventListener("focusout", () => requestAnimationFrame(positionMarker));
+  window.addEventListener("resize", () => { updateNavigation(); positionMarker(); });
+  if (sections.length) window.addEventListener("scroll", updateNavigation, { passive: true });
+  updateNavigation();
+  document.fonts.ready.then(positionMarker);
+
+  // Only decorate elements once they actually enter the viewport. Nothing is
+  // hidden while waiting for the observer, including on direct anchor links.
+  if ("IntersectionObserver" in window && !reduced.matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        if (!reduced.matches && !target.matches(":focus-within")) target.classList.add("entered");
       }
-    };
-    updateNavigation();
-    window.addEventListener("scroll", updateNavigation, { passive: true });
-    window.addEventListener("resize", updateNavigation);
+    }, { rootMargin: "0px 0px -4% 0px" });
+    document.querySelectorAll([
+      ".research-copy", ".virginia", ".projects-head", ".portrait", ".about-copy",
+      ".timeline li", ".skills dl > div", ".contact .wrap", ".comparison", ".case-figure"
+    ].join(",")).forEach(element => observer.observe(element));
   }
 
   const gallery = document.getElementById("gallery");
@@ -66,7 +130,78 @@
     const status = document.getElementById("filter-status");
     const initialCount = 6;
 
+    // A complete 120° turn returns the three blades to their resting positions.
+    const turbine = gallery.querySelector(".rotating-blades")?.closest("a");
+    function turnBlades() {
+      if (!reduced.matches) turbine?.classList.add("spinning");
+    }
+    if (turbine) {
+      turbine.addEventListener("pointerenter", turnBlades);
+      turbine.addEventListener("focus", turnBlades);
+      function finishTurn(event) {
+        if (event.animationName === "rotor") turbine.classList.remove("spinning");
+      }
+      turbine.addEventListener("animationend", finishTurn);
+      turbine.addEventListener("animationcancel", finishTurn);
+    }
+
+    if ("IntersectionObserver" in window && matchMedia("(hover: none)").matches && !reduced.matches) {
+      const sketches = new IntersectionObserver(entries => {
+        for (const { target, intersectionRatio } of entries) {
+          if (intersectionRatio < .6) continue;
+          sketches.unobserve(target);
+          if (reduced.matches) continue;
+          const link = target.closest("a");
+          if (link === turbine) turnBlades();
+          else {
+            link.classList.add("in-view");
+            setTimeout(() => link.classList.remove("in-view"), 1750);
+          }
+        }
+      }, { threshold: .6 });
+      gallery.querySelectorAll(".project-art").forEach(art => sketches.observe(art));
+    }
+
+    // Measure once before changing the grid. Animate the remaining cards
+    // from the positions they occupied, even after a quick second click.
+    const moving = new Map();
+    function stopMoves() {
+      moving.forEach(animation => animation.cancel());
+      moving.clear();
+    }
+    reduced.addEventListener("change", stopMoves);
+    function settleCards(previous) {
+      let entering = 0;
+      const moves = [];
+      for (const card of projects) {
+        if (card.hidden) continue;
+        const rect = card.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > innerHeight) continue;
+        const old = previous.get(card);
+        const x = old ? old.left - rect.left : 0;
+        const y = old ? old.top - rect.top : 0;
+        if (old && !x && !y) continue;
+        const nearby = old && Math.abs(y) < Math.min(innerHeight, 470);
+        const from = nearby ? { transform: "translate(" + x + "px," + y + "px)" }
+                            : { transform: "translateY(15px)", opacity: 0 };
+        moves.push({ card, from, delay: nearby ? 0 : Math.min(entering++ * 35, 140) });
+      }
+      for (const { card, from, delay } of moves) {
+        const motion = card.animate([from, { transform: "none", opacity: 1 }], {
+          duration: 340, delay, easing: "cubic-bezier(.22,.76,.24,1)", fill: "backwards"
+        });
+        moving.set(card, motion);
+        motion.onfinish = () => { if (moving.get(card) === motion) moving.delete(card); };
+      }
+    }
+
     function showProjects(group, announce = true) {
+      const animate = announce && !reduced.matches && Boolean(gallery.animate);
+      const previous = new Map();
+      if (animate) {
+        projects.forEach(card => { if (!card.hidden) previous.set(card, card.getBoundingClientRect()); });
+      }
+      stopMoves();
       const expanded = group === "all";
       let count = 0;
       filters.forEach(button => {
@@ -79,6 +214,7 @@
       more.hidden = (!expanded && group !== "selected") || initialCount >= projects.length;
       more.setAttribute("aria-expanded", String(expanded));
       label.textContent = expanded ? "Show fewer projects" : allText;
+      if (animate) settleCards(previous);
       if (announce) {
         status.textContent = "Showing " + count + " of " + projects.length + " projects.";
         history.replaceState({ ...history.state, group }, "");
