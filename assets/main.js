@@ -104,6 +104,18 @@
   updateNavigation();
   document.fonts.ready.then(positionMarker);
 
+  // Move the distant wave and the portrait in opposite directions.
+  const portrait = document.querySelector(".portrait");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  portrait?.addEventListener("pointermove", event => {
+    if (reduced.matches || !finePointer.matches) return;
+    const bounds = portrait.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width;
+    const y = (event.clientY - bounds.top) / bounds.height;
+    portrait.style.setProperty("--look-x", (x * 2 - 1).toFixed(3));
+    portrait.style.setProperty("--look-y", (y * 2 - 1).toFixed(3));
+  });
+
   // Only decorate elements once they actually enter the viewport. Nothing is
   // hidden while waiting for the observer, including on direct anchor links.
   if ("IntersectionObserver" in window && !reduced.matches) {

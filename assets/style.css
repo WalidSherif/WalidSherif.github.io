@@ -234,9 +234,29 @@ img { display: block; max-width: 100%; height: auto }
 .more[aria-expanded="true"] .icon { transform: rotate(180deg) }
 
 /* Background and experience */
-.about-grid { grid-template-columns: 34% 56%; gap: 10% }
-.portrait { border-radius: 12px; overflow: hidden; aspect-ratio: 1; background: var(--line) }
-.portrait img { width: 100%; height: 100%; object-fit: cover }
+#about { overflow: clip }
+.about-grid { grid-template-columns: 39% 56%; gap: 5% }
+.portrait { position: relative; aspect-ratio: 1 }
+.portrait::before {
+  content: ""; position: absolute; inset: 20% 10% 0; border-radius: 50%;
+  background: linear-gradient(145deg, #d7e5fb, #e3ebf780);
+}
+[data-theme="dark"] .portrait::before { background: linear-gradient(145deg, #524d45, #3d383180) }
+.portrait-wave {
+  position: absolute; width: 138%; top: 31%; left: -26%; pointer-events: none;
+  color: color-mix(in srgb, var(--accent) 37%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 20%, black 76%, transparent);
+}
+/* Keep the shirt on the lower arc and leave the crown free above it. */
+.silhouette {
+  position: relative; display: block; width: 80%; margin-inline: auto; overflow: hidden;
+  border-radius: 0 0 50% 50% / 0 0 40% 40%;
+}
+.silhouette img {
+  width: 125%; max-width: none; margin-left: -12.5%; transform-origin: center bottom;
+  filter: drop-shadow(9px 10px 12px #0b224336);
+}
+[data-theme="dark"] .silhouette img { filter: drop-shadow(9px 10px 12px #0b090666) }
 .about-copy > p + p { margin-top: .8rem }
 .education { margin-top: 1.6rem; padding-top: 1.5rem; border-top: 1px solid var(--strong-line); font-size: .965rem }
 .education h3 { margin-bottom: .45rem }
@@ -362,7 +382,7 @@ details.highlights { padding-block: 1rem; border-block: 1px solid var(--line) }
   .header-actions { gap: .75rem }
   .research-grid, .about-grid, .split { gap: 5% }
   .research-grid { grid-template-columns: 46% 49% }
-  .about-grid { grid-template-columns: 37% 58% }
+  .about-grid { grid-template-columns: 38% 57% }
   .split { grid-template-columns: 28% 67% }
   .gallery { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .btn { font-size: .95rem; padding-inline: 1.05rem; min-height: 50px }
@@ -398,7 +418,9 @@ details.highlights { padding-block: 1rem; border-block: 1px solid var(--line) }
   .research-grid, .about-grid { max-width: 650px }
   .virginia { width: 100% }
   .research-copy > p:not(.eyebrow) { max-width: none }
-  .portrait { width: min(300px, 75%); align-self: flex-start }
+  #about { padding-top: 1.4rem }
+  .about-grid { gap: 1.9rem }
+  .portrait { width: min(345px, 90%); align-self: center }
   .skills dl div { gap: .4rem }
   .header-contact { min-height: 38px }
   .contact { background-image: repeating-radial-gradient(ellipse 60% 150% at 114% 160%,transparent 0 20px,#99bcff22 20.5px,transparent 21.5px) }

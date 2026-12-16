@@ -79,7 +79,17 @@ image: /img/power_grid.webp
 <section id="about" class="section tint" aria-labelledby="about-title">
   <div class="wrap about-grid">
     <div class="portrait">
-      <img src="{{ '/img/walid_sherif_portrait.webp' | relative_url }}" alt="Walid Sherif" width="1254" height="1254" loading="lazy">
+      <svg class="portrait-wave" viewBox="0 0 640 220" fill="none" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3">
+          <path d="M0 125C66 125 86 42 157 42S273 178 372 178 477 60 549 60Q597 60 640 102"/>
+          <path opacity=".52" d="M0 150C66 150 89 68 161 68S277 193 376 193 481 79 553 79Q600 79 640 119"/>
+          <path opacity=".3" d="M0 175C66 175 92 94 165 94S282 208 380 208 485 98 557 98Q603 98 640 136"/>
+        </g>
+        <circle cx="157" cy="42" r="5.5" fill="var(--orange)"/>
+      </svg>
+      <span class="silhouette">
+        <img src="{{ '/img/walid_sherif_portrait_cutout.webp' | relative_url }}" alt="Walid Sherif" width="1254" height="1254" loading="lazy">
+      </span>
     </div>
     <div class="about-copy">
       <p class="eyebrow">About me</p>
