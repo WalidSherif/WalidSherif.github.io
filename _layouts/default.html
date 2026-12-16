@@ -1,46 +1,68 @@
 ---
 ---
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if page.title %}{{ page.title }} | {% endif %}Walid Sherif</title>
-  {% seo %}
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <title>{% if page.title %}{{ page.title }}{% if page.url != "/" %} | Walid Sherif{% endif %}{% else %}Walid Sherif{% endif %}</title>
+  {% seo title=false %}
+  <meta name="theme-color" content="#0B6B66">
+  <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="site-brand" href="{{ '/' | relative_url }}">
-        <span class="site-brand__name">Walid Sherif</span>
-        <span class="site-brand__tag">Renewable Energy &amp; Power Systems</span>
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M3 6h18M3 18h18M8 6v12M16 6v12" />
+        </svg>
+        <span>Walid Sherif</span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
         <a href="{{ '/' | relative_url }}#about">About</a>
         <a href="{{ '/' | relative_url }}#research">Research</a>
         <a href="{{ '/' | relative_url }}#projects">Projects</a>
         <a href="{{ '/' | relative_url }}#experience">Experience</a>
         <a href="{{ '/' | relative_url }}#skills">Skills</a>
         <a href="{{ '/' | relative_url }}#contact">Contact</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z" /></svg>
+          <span class="theme-toggle__label">Dark mode</span>
+        </button>
       </nav>
-
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
-        Dark mode
-      </button>
     </div>
   </header>
 
-  <main id="main" class="site-main">
+  <main id="main">
     {{ content }}
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> Walid Sherif. All rights reserved.</p>
+    <div class="wrap footer-inner">
+      <p>&copy; <span id="year">{{ site.time | date: "%Y" }}</span> Walid Sherif</p>
+      <p>
+        <a href="mailto:waleedshereef65@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/walid-sherif-205522318/" rel="noopener">LinkedIn</a>
+      </p>
     </div>
   </footer>
 

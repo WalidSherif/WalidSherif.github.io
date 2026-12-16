@@ -5,8 +5,9 @@ description: MATLAB-based aerodynamic analysis of a Joukowski airfoil with strea
 category: Mechanical / CFD
 group: mechanical
 date_label: January 2026
-order: 3
+order: 8
 image: "/img/projects/aerodynamics-airfoil.png"
+result: "Modeled subsonic aerodynamic flow at 125 m/s over a 1.25 m chord Joukowski airfoil."
 pdf: "/projects/aerodynamics_project_2.pdf%282%29.pdf"
 tools:
   - MATLAB
@@ -22,4 +23,3 @@ highlights:
 This project focused on analytical airfoil generation and computational flow analysis for a Joukowski airfoil using MATLAB. The work examined flow structure, velocity distribution, pressure behavior, and aerodynamic performance indicators under subsonic conditions.
 
 The study combined mathematical modeling with engineering interpretation to evaluate how the airfoil geometry and angle of attack affect lift and moment characteristics. Numerical outputs and visualizations were used to support the final aerodynamic analysis.
-result: Modeled subsonic aerodynamic flow at 125 m/s over a 1.25 m chord Joukowski airfoil.

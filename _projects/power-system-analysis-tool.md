@@ -5,8 +5,8 @@ description: "Five-bus power-system study with a from-scratch Newton-Raphson loa
 category: Power Systems
 group: power
 date_label: May 2026
-order: 5
-image: "img/projects/power-system-analysis-tool.png"
+order: 3
+image: "/img/projects/power-system-analysis-tool.png"
 pdf: "/projects/powersystemproject.pdf"
 tools:
   - MATLAB (Newton-Raphson implementation)

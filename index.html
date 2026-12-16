@@ -2,344 +2,185 @@
 layout: default
 title: Walid Sherif — Renewable Energy & Power Systems Engineer
 description: Walid Sherif — power-system analysis, AC-constrained data-center siting, load-dependent regional network models, mixed-integer optimization, and a manuscript submitted to IEEE PESGM 2027.
+image: /img/walid-sherif.jpg
 ---
 
-<section class="hero">
-  <div class="container hero-grid">
+<section class="hero" aria-labelledby="hero-name">
+  <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Engineering Portfolio</p>
-
-      <h1 class="hero-title">Walid Sherif</h1>
-
-      <p class="hero-role">
-        Renewable Energy &amp; Power Systems Engineer
-      </p>
-
-      <p class="hero-subtitle">
+      <h1 id="hero-name" class="hero-name">Walid Sherif</h1>
+      <p class="hero-role">Renewable Energy &amp; Power Systems Engineer</p>
+      <p class="hero-intro">
         Renewable Energy Engineering student working on power-system analysis, grid integration,
         large-scale optimization, and grid-aware data-center placement — supported by power
         electronics, CFD, and simulation-driven engineering.
       </p>
 
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#research">View Research</a>
-        <a class="btn btn-secondary" href="#projects">View Projects</a>
-        <a class="btn btn-secondary" href="mailto:waleedshereef65@gmail.com">Email Me</a>
+      <div class="actions">
+        <a class="btn btn--solid" href="#research">See the research</a>
+        <a class="btn" href="#projects">Browse projects</a>
+        <a class="btn" href="mailto:waleedshereef65@gmail.com">Email me</a>
       </div>
 
-      <div class="hero-tags">
-
-        <div class="hero-tag-row">
-          <span class="hero-tag-row__label">Power Systems</span>
-          <span class="hero-tag-row__items">
-            <span>Grid Integration</span>
-            <span>Hosting Capacity</span>
-            <span>Power Flow</span>
-          </span>
-        </div>
-
-        <div class="hero-tag-row">
-          <span class="hero-tag-row__label">Research</span>
-          <span class="hero-tag-row__items">
-            <span>Data-Center Siting</span>
-            <span>Large-Scale Optimization</span>
-            <span>AC Validation</span>
-          </span>
-        </div>
-
-        <div class="hero-tag-row">
-          <span class="hero-tag-row__label">Engineering</span>
-          <span class="hero-tag-row__items">
-            <span>Power Electronics</span>
-            <span>CFD</span>
-            <span>Thermal</span>
-            <span>Controls</span>
-          </span>
-        </div>
-
-      </div>
+      <dl class="hero-facts">
+        <div><dt>University</dt><dd>Zewail City University of Science and Technology</dd></div>
+        <div><dt>Program</dt><dd>B.Sc. Renewable Energy Engineering</dd></div>
+        <div><dt>Location</dt><dd>Giza, Egypt</dd></div>
+      </dl>
     </div>
 
-    <div class="hero-side">
+    <figure class="hero-photo">
+      <img src="{{ '/img/walid-sherif.jpg' | relative_url }}" alt="Portrait of Walid Sherif" width="486" height="640" fetchpriority="high">
+    </figure>
+  </div>
 
-      <div class="hero-photo-card">
-        <img
-          src="{{ '/img/walid-sherif.png' | relative_url }}"
-          alt="Portrait of Walid Sherif"
-          width="600"
-          height="720"
-        >
-      </div>
-
-      <aside class="hero-panel">
-        <h2>Profile</h2>
-
-        <ul class="profile-list">
-          <li>
-            <strong>University:</strong>
-            Zewail City University of Science and Technology
-          </li>
-
-          <li>
-            <strong>Program:</strong>
-            B.Sc. Renewable Energy Engineering
-          </li>
-
-          <li>
-            <strong>Location:</strong>
-            Giza, Egypt
-          </li>
-
-          <li>
-            <strong>Focus:</strong>
-            Power systems, grid integration, optimization, power electronics, and computational engineering
-          </li>
-        </ul>
-      </aside>
-
+  <div class="hero-diagram" aria-hidden="false">
+    <div class="wrap">
+      {% include one-line.html class="one-line--hero" %}
     </div>
   </div>
 </section>
 
 
-<section id="about" class="section">
-  <div class="container">
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="wrap section-grid">
+    <h2 id="about-title" class="section-title">About</h2>
 
-    <div class="section-heading">
-      <p class="section-kicker">About</p>
-      <h2>Engineering Focus</h2>
-    </div>
-
-    <div class="about-layout">
-
-      <div class="about-card">
-
-        <p>
-          I am a Renewable Energy Engineering undergraduate at Zewail City University whose work has
-          progressively developed into power-systems engineering: load-flow and contingency analysis,
-          grid-aware placement of large data-center loads, and mixed-integer optimization on
-          transmission-scale networks.
-        </p>
-
-        <p>
-          My core research asks one question at increasing scale: where can large data-center loads be
-          connected to a power grid without violating voltage and thermal limits? It progressed from a
-          50 MW-class load on the IEEE 33-bus and IEEE 118-bus test systems, through GA/PSO
-          metaheuristics and stochastic problem formulations, to AC-constrained siting on a 10,405-bus
-          regional model of a 70,000-bus synthetic interconnection. Our latest work combines
-          load-dependent boundary modeling, mixed-integer optimization, and full-network
-          AC validation, and has been submitted to IEEE PESGM 2027.
-        </p>
-
-        <p>
-          Alongside this research, I maintain breadth across power electronics and harmonics,
-          wind-turbine aerodynamics and CFD, thermal management, and infrastructure engineering from
-          my internship on the Al Hudayriat Island development in Abu Dhabi.
-        </p>
-
-      </div>
-
-      <aside class="summary-side-card">
-
-        <h3>At a Glance</h3>
-
-        <div class="quick-facts">
-
-          <div class="quick-fact">
-            <span class="quick-fact__label">Degree</span>
-            <span class="quick-fact__value">
-              B.Sc. Renewable Energy Engineering
-            </span>
-          </div>
-
-          <div class="quick-fact">
-            <span class="quick-fact__label">Core Research</span>
-            <span class="quick-fact__value">
-              Grid-aware data-center placement &amp; optimization
-            </span>
-          </div>
-
-          <div class="quick-fact">
-            <span class="quick-fact__label">Largest Study</span>
-            <span class="quick-fact__value">
-              10,405-bus regional model — validated against a 70,000-bus synthetic network
-            </span>
-          </div>
-
-          <div class="quick-fact">
-            <span class="quick-fact__label">Industry</span>
-            <span class="quick-fact__value">
-              NBHH — Al Hudayriat Island, Abu Dhabi
-            </span>
-          </div>
-
-          <div class="quick-fact">
-            <span class="quick-fact__label">Leadership</span>
-            <span class="quick-fact__value">
-              Mechanical Team Head, Zewail City Racing Team
-            </span>
-          </div>
-
+    <div class="section-body">
+      <div class="about-grid">
+        <div class="prose">
+          <p>
+            I am a Renewable Energy Engineering undergraduate at Zewail City University whose work has
+            progressively developed into power-systems engineering: load-flow and contingency analysis,
+            grid-aware placement of large data-center loads, and mixed-integer optimization on
+            transmission-scale networks.
+          </p>
+          <p>
+            My core research asks one question at increasing scale: where can large data-center loads be
+            connected to a power grid without violating voltage and thermal limits? It progressed from a
+            50 MW-class load on the IEEE 33-bus and IEEE 118-bus test systems, through GA/PSO
+            metaheuristics and stochastic problem formulations, to AC-constrained siting on a 10,405-bus
+            regional model of a 70,000-bus synthetic interconnection. Our latest work combines
+            load-dependent boundary modeling, mixed-integer optimization, and full-network
+            AC validation, and has been submitted to IEEE PESGM 2027.
+          </p>
+          <p>
+            Alongside this research, I maintain breadth across power electronics and harmonics,
+            wind-turbine aerodynamics and CFD, thermal management, and infrastructure engineering from
+            my internship on the Al Hudayriat Island development in Abu Dhabi.
+          </p>
         </div>
 
-      </aside>
+        <aside class="glance" aria-labelledby="glance-title">
+          <h3 id="glance-title">At a glance</h3>
+          <dl>
+            <div><dt>Degree</dt><dd>B.Sc. Renewable Energy Engineering</dd></div>
+            <div><dt>Core research</dt><dd>Grid-aware data-center placement &amp; optimization</dd></div>
+            <div><dt>Largest study</dt><dd>10,405-bus regional model — validated against a 70,000-bus synthetic network</dd></div>
+            <div><dt>Industry</dt><dd>NBHH — Al Hudayriat Island, Abu Dhabi</dd></div>
+            <div><dt>Leadership</dt><dd>Mechanical Team Head, Zewail City Racing Team</dd></div>
+          </dl>
+        </aside>
+      </div>
 
+      <h3 class="subhead">Where I work</h3>
+      <ul class="focus-list">
+        <li>
+          <h4>Grid integration</h4>
+          <p>Power-system analysis, hosting capacity, and integration of large loads under voltage and thermal constraints.</p>
+        </li>
+        <li>
+          <h4>Data-center infrastructure</h4>
+          <p>Grid-aware data-center placement and electrical planning on transmission-scale networks.</p>
+        </li>
+        <li>
+          <h4>Optimization</h4>
+          <p>Sensitivity-based mixed-integer optimization with AC feedback, GA/PSO, stochastic formulations, and conic relaxations.</p>
+        </li>
+        <li>
+          <h4>Power &amp; energy systems</h4>
+          <p>Renewable integration, power electronics, transmission studies, and grid validation workflows.</p>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
 
 
-<section id="focus" class="section section-soft">
-  <div class="container">
+<section id="research" class="section section--tint" aria-labelledby="research-title">
+  <div class="wrap section-grid">
+    <h2 id="research-title" class="section-title">Research</h2>
 
-    <div class="section-heading">
-      <p class="section-kicker">Research Focus</p>
-      <h2>Where I Work</h2>
-    </div>
+    <div class="section-body">
+      <p class="research-status">Submitted to the <em>2027 IEEE Power &amp; Energy Society General Meeting (PESGM)</em></p>
+      <h3 class="paper-title">AC-Constrained Data-Center Siting Using Load-Dependent Regional Network Models: A Synthetic Virginia Study</h3>
+      <p class="paper-authors">Co-authored with Tarek Hany and Dr. Alaa Selim</p>
 
-    <div class="focus-grid">
-
-      <article class="focus-card">
-        <h3>Grid Integration</h3>
+      <div class="prose">
         <p>
-          Power-system analysis, hosting capacity, and integration of large loads under voltage
-          and thermal constraints.
+          AC-constrained siting on a 10,405-bus regional model of a 70,000-bus synthetic
+          Eastern Interconnection, combining load-dependent boundary modeling,
+          mixed-integer optimization, and full-network AC validation.
         </p>
-      </article>
-
-      <article class="focus-card">
-        <h3>Data Center Infrastructure</h3>
-        <p>
-          Grid-aware data-center placement and electrical planning on transmission-scale networks.
-        </p>
-      </article>
-
-      <article class="focus-card">
-        <h3>Optimization</h3>
-        <p>
-          Sensitivity-based mixed-integer optimization with AC feedback, GA/PSO,
-          stochastic formulations, and conic relaxations.
-        </p>
-      </article>
-
-      <article class="focus-card">
-        <h3>Power &amp; Energy Systems</h3>
-        <p>
-          Renewable integration, power electronics, transmission studies, and grid validation
-          workflows.
-        </p>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-
-<section id="research" class="section">
-  <div class="container">
-    <div class="section-heading">
-      <p class="section-kicker">Power Systems Research · Submitted Manuscript</p>
-      <h2>Grid-Aware Data-Center Placement on the Virginia Power Network</h2>
-      <p class="section-intro">
-        AC-constrained siting on a 10,405-bus regional model of a 70,000-bus synthetic
-        Eastern Interconnection, combining load-dependent boundary modeling,
-        mixed-integer optimization, and full-network AC validation.
-      </p>
-    </div>
-
-    <div class="research-headline">
-      <div class="research-statement">
-        <h3>AC-Constrained Data-Center Siting Using Load-Dependent Regional Network Models:
-          A Synthetic Virginia Study</h3>
-        <p><strong>Co-authored with Tarek Hany and Dr. Alaa Selim.</strong></p>
-        <p><strong>Status:</strong> Submitted to the
-          <em>2027 IEEE Power &amp; Energy Society General Meeting (PESGM)</em>.</p>
         <p>
           Our study examines where large data-center requests can connect while respecting
           AC voltage and thermal limits. The regional model retains the physical network
           around Virginia and represents the omitted interconnection through boundary
           injections that respond to both the amount and location of added load.
-        </p>
-        <p>
           Sensitivity-based mixed-integer optimization proposes placements; iterative
           AC power-flow feedback corrects them, and full-network checks establish
           the reported intact-system feasibility.
         </p>
-        <a class="btn btn-secondary" href="{{ '/projects/virginia-grid-datacenters/' | relative_url }}">
-          Read the research overview
-        </a>
       </div>
 
-      <div class="metric-grid">
-        <div class="metric-card">
-          <span class="metric-card__value">719.55 MW</span>
-          <span class="metric-card__label">Main placement, AC-feasible on both networks under modeled intact-system limits</span>
+      <dl class="figures">
+        <div class="figures__lead">
+          <dt>Main placement, AC-feasible on both networks under modeled intact-system limits</dt>
+          <dd>719.55 <span>MW</span></dd>
         </div>
-        <div class="metric-card">
-          <span class="metric-card__value">10,405</span>
-          <span class="metric-card__label">Buses in the regional model</span>
-        </div>
-        <div class="metric-card">
-          <span class="metric-card__value">70,000</span>
-          <span class="metric-card__label">Buses in the full synthetic interconnection</span>
-        </div>
-        <div class="metric-card">
-          <span class="metric-card__value">99.3%</span>
-          <span class="metric-card__label">Hosting-capacity accuracy in the main comparison</span>
-        </div>
-        <div class="metric-card">
-          <span class="metric-card__value">~8×</span>
-          <span class="metric-card__label">Faster individual AC power-flow evaluation</span>
-        </div>
-        <div class="metric-card">
-          <span class="metric-card__value">+26.9%</span>
-          <span class="metric-card__label">Full-network hosting-limit gain with county-level siting flexibility</span>
-        </div>
-      </div>
-    </div>
+        <div><dt>Buses in the regional model</dt><dd>10,405</dd></div>
+        <div><dt>Buses in the full synthetic interconnection</dt><dd>70,000</dd></div>
+        <div><dt>Hosting-capacity accuracy in the main comparison</dt><dd>99.3%</dd></div>
+        <div><dt>Faster individual AC power-flow evaluation</dt><dd>~8×</dd></div>
+        <div><dt>Full-network hosting-limit gain with county-level siting flexibility</dt><dd>+26.9%</dd></div>
+      </dl>
 
-    <div class="research-layout">
-      <div class="timeline-panel">
-        <h3>Research Workflow</h3>
-        <ol class="timeline">
-          <li class="timeline-item">
-            <p class="timeline-stage">Stage 1</p>
-            <h3>Network Preparation and Regional Modeling</h3>
-            <p>
-              Retain 2,134 Virginia buses and a 14-hop network buffer to form a regional
-              model with 10,405 buses and 13,895 branches. Derive load- and
-              location-dependent boundary injections from the full-network AC
-              power-flow Jacobian. Map requests from 23 counties and cities to
-              437 eligible connection buses.
-            </p>
-          </li>
-          <li class="timeline-item">
-            <p class="timeline-stage">Stage 2</p>
-            <h3>Mixed-Integer Optimization with AC Feedback</h3>
-            <p>
-              Use a sensitivity-based mixed-integer linear program to select whole
-              requests and allocate their demand within permitted counties.
-              Finite-difference voltage and branch-flow sensitivities guide the search.
-              AC checks supply placement corrections, followed by local request swaps
-              around the best feasible solution.
-            </p>
-          </li>
-          <li class="timeline-item timeline-item--final">
-            <p class="timeline-stage">Stage 3</p>
-            <h3>Validation on the Full Interconnection</h3>
-            <p>
-              Re-solve the accepted placement on the 70,000-bus network, compare hosting
-              limits, and identify binding voltage and thermal constraints. The main
-              719.55 MW placement satisfies modeled intact-system limits on both networks;
-              voltage at a distant 345-kV bus near Roanoke sets the principal limit.
-            </p>
-          </li>
-        </ol>
-      </div>
+      <h3 class="subhead">Research workflow</h3>
+      <ol class="workflow">
+        <li>
+          <h4>Network preparation and regional modeling</h4>
+          <p>
+            Retain 2,134 Virginia buses and a 14-hop network buffer to form a regional
+            model with 10,405 buses and 13,895 branches. Derive load- and
+            location-dependent boundary injections from the full-network AC
+            power-flow Jacobian. Map requests from 23 counties and cities to
+            437 eligible connection buses.
+          </p>
+        </li>
+        <li>
+          <h4>Mixed-integer optimization with AC feedback</h4>
+          <p>
+            Use a sensitivity-based mixed-integer linear program to select whole
+            requests and allocate their demand within permitted counties.
+            Finite-difference voltage and branch-flow sensitivities guide the search.
+            AC checks supply placement corrections, followed by local request swaps
+            around the best feasible solution.
+          </p>
+        </li>
+        <li>
+          <h4>Validation on the full interconnection</h4>
+          <p>
+            Re-solve the accepted placement on the 70,000-bus network, compare hosting
+            limits, and identify binding voltage and thermal constraints. The main
+            719.55 MW placement satisfies modeled intact-system limits on both networks;
+            voltage at a distant 345-kV bus near Roanoke sets the principal limit.
+          </p>
+        </li>
+      </ol>
 
-      <div class="experience-list">
-        <article class="research-statement">
-          <h3>What the Study Shows</h3>
+      <div class="notes-grid">
+        <div>
+          <h4>What the study shows</h4>
           <p>
             <strong>Regional-model fidelity:</strong> 99.3% hosting-capacity accuracy in
             the main comparison, versus 56.9% with fixed boundary flows. A representative
@@ -351,18 +192,18 @@ description: Walid Sherif — power-system analysis, AC-constrained data-center 
             fixed current-site pattern to 727.0 MW for county-flexible siting.
             These scaled limits are distinct from the accepted 719.55 MW placement.
           </p>
-        </article>
-        <article class="research-statement">
-          <h3>Tools and Methods</h3>
+        </div>
+        <div>
+          <h4>Tools and methods</h4>
           <p>
             Python, pandapower, HiGHS, MATPOWER-format network cases, and a sparse
             Newton power-flow solver. Methods include Jacobian-based boundary
             sensitivities, mixed-integer linear programming, finite-difference
             approximation, AC feedback, and full-network validation.
           </p>
-        </article>
-        <article class="research-statement">
-          <h3>Study Scope</h3>
+        </div>
+        <div>
+          <h4>Study scope</h4>
           <p>
             Results describe spare capacity at a synthetic operating point, rather than
             actual available interconnection capacity in Virginia. The main siting
@@ -375,586 +216,234 @@ description: Walid Sherif — power-system analysis, AC-constrained data-center 
             optimality. Its tangent-model comparison is a numerical benchmark,
             not a proven global upper bound.
           </p>
-        </article>
+        </div>
+      </div>
+
+      <a class="btn btn--solid" href="{{ '/projects/virginia-grid-datacenters/' | relative_url }}">Read the research overview</a>
+    </div>
+  </div>
+</section>
+
+
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="wrap section-grid">
+    <h2 id="projects-title" class="section-title">Projects</h2>
+
+    <div class="section-body">
+      <p class="lede">
+        Selected engineering projects spanning power systems, power electronics, renewable energy,
+        computational engineering, CFD, controls, and thermal analysis. Technical reports are
+        available for selected projects.
+      </p>
+
+      {% assign sorted_projects = site.projects | sort: "order" %}
+
+      <div class="filters" role="group" aria-label="Filter projects by field">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span>{{ sorted_projects.size }}</span></button>
+        {% assign filter_groups = "power|Power systems;power-elec|Power electronics & machines;mechanical|Mechanical, CFD & thermal;controls|Controls" | split: ";" %}
+        {% for entry in filter_groups %}
+          {% assign parts = entry | split: "|" %}
+          {% assign in_group = sorted_projects | where: "group", parts[0] %}
+          <button class="filter" type="button" data-filter="{{ parts[0] }}" aria-pressed="false">{{ parts[1] }} <span>{{ in_group.size }}</span></button>
+        {% endfor %}
+      </div>
+
+      <ul class="project-grid">
+        {% for project in sorted_projects %}
+          <li class="project" data-group="{{ project.group | default: 'other' }}">
+            <a class="project__link" href="{{ project.url | relative_url }}">
+              <div class="project__media">
+                {% if project.image %}
+                  <img src="{{ project.image | relative_url }}" alt="" loading="lazy" width="640" height="400">
+                {% else %}
+                  <div class="project__diagram">{% include one-line.html class="one-line--card" %}</div>
+                {% endif %}
+              </div>
+              <p class="project__meta">
+                <span>{{ project.category }}</span>
+                {% if project.date_label %}<span>{{ project.date_label }}</span>{% endif %}
+              </p>
+              <h3 class="project__title">{{ project.title }}</h3>
+              <p class="project__desc">{{ project.description }}</p>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="filter-status visually-hidden" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+
+<section id="experience" class="section section--tint" aria-labelledby="experience-title">
+  <div class="wrap section-grid">
+    <h2 id="experience-title" class="section-title">Experience</h2>
+
+    <div class="section-body">
+      <ol class="entries">
+        <li class="entry">
+          <p class="entry__when">Jul 1 – 17, 2025</p>
+          <div class="entry__what">
+            <h3>Civil Engineering Intern — Infrastructure &amp; Utilities, Pipeline Division</h3>
+            <p class="entry__org">Nael &amp; Bin Harmal Hydroexport (NBHH) — Al Hudayriat Island Infrastructure Development, Abu Dhabi, UAE</p>
+            <ul>
+              <li>Support utility-pipeline construction for the Al Hudayriat Island development: potable-water mains (PW-12), trench excavation, clean-sand bedding, and alignment control to ADDC/TAQA standards.</li>
+              <li>Inspect utility manholes, GRP pipe shaft sleeves, and 300 mm structural cutoff walls; verify survey alignments against Civil 3D utility-corridor models.</li>
+              <li>Prepare and revise infrastructure drawings and documentation using AutoCAD within BIM-based workflows, maintaining organized drawing sets and revision tracking.</li>
+              <li>Assist engineering coordination and field QA/QC follow-up across site activities in a coastal environment with high-saline groundwater and marine boundaries.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="entry">
+          <p class="entry__when">Feb 2025 – Jul 2025</p>
+          <div class="entry__what">
+            <h3>Sustainability Analyst</h3>
+            <p class="entry__org">EURUS — Zewail City international wind-turbine competition team</p>
+            <ul>
+              <li>Led the sustainability workstream of an international wind-turbine competition entry: lifecycle-oriented analysis, component trade-off evaluation, and structured technical reporting.</li>
+              <li>Team achieved <strong>1st Place in Sustainability</strong> in the competition's sustainability evaluation category.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="entry">
+          <p class="entry__when">Sep 2024 – Feb 2025</p>
+          <div class="entry__what">
+            <h3>Teaching Assistant — Ordinary Differential Equations</h3>
+            <p class="entry__org">Zewail City University of Science and Technology</p>
+            <ul>
+              <li>Tutored students in differential equations and engineering problem solving, strengthening analytical modeling and clear technical explanation.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="subhead" id="leadership">Leadership</h3>
+      <ol class="entries">
+        <li class="entry">
+          <p class="entry__when">Jan 2026 – Present</p>
+          <div class="entry__what">
+            <h3>Mechanical Team Head — Zewail City Racing Team</h3>
+            <p>
+              Lead the mechanical team across design coordination, subsystem integration, and technical
+              follow-up for the student racing program. Direct the work of mechanical subteams, set
+              engineering priorities, and contribute aerodynamic analysis to guide vehicle development.
+            </p>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="entry__when">Jan 2026 – Present</p>
+          <div class="entry__what">
+            <h3>Technical Head — AIAA Student Branch</h3>
+            <p>
+              Lead technical activities for 100+ students across engineering projects and research-oriented
+              initiatives. Deliver workshops, mentor project teams, and standardize documentation and
+              reporting practices across the branch.
+            </p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="subhead">Education</h3>
+      <div class="entries">
+        <div class="entry">
+          <p class="entry__when">Zewail City University of Science and Technology</p>
+          <div class="entry__what">
+            <h3>B.Sc. Renewable Energy Engineering</h3>
+            <p>
+              Undergraduate program covering power systems, renewable-energy conversion, power electronics,
+              thermal-fluid sciences, control, and engineering mathematics — with coursework projects in
+              power-system analysis, machine design, and computational simulation.
+            </p>
+            <p><strong>Academic recognition:</strong> Provost's Honors Roll. Teaching assistantship in Ordinary Differential Equations alongside degree coursework.</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 
-<section id="projects" class="section section-soft">
-
-  <div class="container">
-
-    <div class="section-heading">
-
-      <p class="section-kicker">Portfolio</p>
-
-      <h2>Featured Projects</h2>
-
-      <p class="section-intro">
-        Selected engineering projects spanning power systems, power electronics, renewable energy,
-        computational engineering, CFD, controls, and thermal analysis. Technical reports are
-        available for selected projects.
-      </p>
-
-    </div>
-
-
-    <div class="filter-bar">
-
-      <button class="filter-btn active" data-filter="all" type="button">
-        All
-      </button>
-
-      <button class="filter-btn" data-filter="power" type="button">
-        Power Systems
-      </button>
-
-      <button class="filter-btn" data-filter="power-elec" type="button">
-        Power Electronics
-      </button>
-
-      <button class="filter-btn" data-filter="renewable" type="button">
-        Renewable Energy
-      </button>
-
-      <button class="filter-btn" data-filter="mechanical" type="button">
-        Mechanical / CFD
-      </button>
-
-      <button class="filter-btn" data-filter="controls" type="button">
-        Controls
-      </button>
-
-      <button class="filter-btn" data-filter="thermal" type="button">
-        Thermal
-      </button>
-
-    </div>
-
-
-    {% assign sorted_projects = site.projects | sort: "order" %}
-
-
-    <div class="projects-grid">
-
-      {% for project in sorted_projects %}
-
-        {% if project.report %}
-
-          <a
-            class="project-card"
-            href="{{ project.report | relative_url }}"
-            target="_blank"
-            rel="noopener"
-            data-group="{{ project.group | default: 'other' }}"
-          >
-
-        {% else %}
-
-          <a
-            class="project-card"
-            href="{{ project.url | relative_url }}"
-            data-group="{{ project.group | default: 'other' }}"
-          >
-
-        {% endif %}
-
-
-          <div class="project-card__media">
-
-            {% if project.image %}
-
-              <img
-                src="{{ project.image | relative_url }}"
-                alt="{{ project.title }}"
-                loading="lazy"
-                width="640"
-                height="400"
-              >
-
-            {% else %}
-
-              <div class="project-card__placeholder">
-                Project Preview
-              </div>
-
-            {% endif %}
-
-          </div>
-
-
-          <div class="project-card__body">
-
-  <div class="project-card__meta">
-    <p class="project-card__category">
-      {{ project.category }}
-    </p>
-    {% if project.date_label %}
-    <p class="project-card__date">
-      {{ project.date_label }}
-    </p>
-    {% endif %}
-  </div>
-
-  <h3 class="project-card__title">
-    {{ project.title }}
-  </h3>
-
-            <p class="project-card__description">
-              {{ project.description }}
-            </p>
-
-
-            {% if project.result %}
-
-              <p class="project-card__result">
-                <strong>Key Result:</strong>
-                {{ project.result }}
-              </p>
-
-            {% endif %}
-
-
-            {% if project.report %}
-
-              <span class="project-card__link">
-                View Technical Report →
-              </span>
-
-            {% endif %}
-
-          </div>
-
-        </a>
-
-      {% endfor %}
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<section id="experience" class="section">
-
-  <div class="container">
-
-    <div class="section-heading">
-      <p class="section-kicker">Experience</p>
-      <h2>Professional Experience</h2>
-    </div>
-
-
-    <div class="experience-list">
-
-
-      <article class="experience-item">
-
-        <div class="experience-item__top">
-
-          <h3>
-            Civil Engineering Intern — Infrastructure &amp; Utilities, Pipeline Division
-          </h3>
-
-        <span class="experience-item__period">
-  Jul 1 – 17, 2025
-</span>
-
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <div class="wrap section-grid">
+    <h2 id="skills-title" class="section-title">Skills</h2>
+
+    <div class="section-body">
+      <div class="skills">
+        <div>
+          <h3>Power &amp; energy systems</h3>
+          <ul>
+            <li>pandapower (load flow, N-1, short circuit)</li>
+            <li>PowerWorld Simulator</li>
+            <li>MATLAB / Simulink</li>
+            <li>Load-flow &amp; short-circuit analysis</li>
+            <li>Voltage &amp; thermal constraint studies</li>
+          </ul>
         </div>
-
-
-        <p class="experience-item__org">
-          Nael &amp; Bin Harmal Hydroexport (NBHH) — Al Hudayriat Island Infrastructure Development,
-          Abu Dhabi, UAE
-        </p>
-
-
-        <ul>
-
-          <li>
-            Support utility-pipeline construction for the Al Hudayriat Island development:
-            potable-water mains (PW-12), trench excavation, clean-sand bedding, and alignment
-            control to ADDC/TAQA standards.
-          </li>
-
-          <li>
-            Inspect utility manholes, GRP pipe shaft sleeves, and 300 mm structural cutoff walls;
-            verify survey alignments against Civil 3D utility-corridor models.
-          </li>
-
-          <li>
-            Prepare and revise infrastructure drawings and documentation using AutoCAD within
-            BIM-based workflows, maintaining organized drawing sets and revision tracking.
-          </li>
-
-          <li>
-            Assist engineering coordination and field QA/QC follow-up across site activities in a
-            coastal environment with high-saline groundwater and marine boundaries.
-          </li>
-
-        </ul>
-
-      </article>
-
-
-      <article class="experience-item">
-
-        <div class="experience-item__top">
-
-          <h3>Sustainability Analyst</h3>
-
-          <span class="experience-item__period">
-            Feb 2025 – Jul 2025
-          </span>
-
+        <div>
+          <h3>Optimization &amp; computational engineering</h3>
+          <ul>
+            <li>Python (NumPy, SciPy, pandas)</li>
+            <li>SCIP via PySCIPOpt (MILP)</li>
+            <li>SOC / conic branch-flow formulations</li>
+            <li>GA &amp; PSO metaheuristics (PyGAD, PySwarms)</li>
+            <li>Surrogate validation against AC power flow</li>
+          </ul>
         </div>
-
-
-        <p class="experience-item__org">
-          EURUS — Zewail City international wind-turbine competition team
-        </p>
-
-
-        <ul>
-
-          <li>
-            Led the sustainability workstream of an international wind-turbine competition entry:
-            lifecycle-oriented analysis, component trade-off evaluation, and structured technical
-            reporting.
-          </li>
-
-          <li>
-            Team achieved <strong>1st Place in Sustainability</strong> in the competition's
-            sustainability evaluation category.
-          </li>
-
-        </ul>
-
-      </article>
-
-
-      <article class="experience-item">
-
-        <div class="experience-item__top">
-
-          <h3>
-            Teaching Assistant — Ordinary Differential Equations
-          </h3>
-
-          <span class="experience-item__period">
-            Sep 2024 – Feb 2025
-          </span>
-
+        <div>
+          <h3>Power electronics</h3>
+          <ul>
+            <li>Inverter modulation (square, quasi-square, SHE)</li>
+            <li>Bipolar &amp; unipolar PWM design</li>
+            <li>FFT harmonic analysis &amp; THD evaluation</li>
+            <li>Multilevel inverter configurations</li>
+          </ul>
         </div>
-
-
-        <p class="experience-item__org">
-          Zewail City University of Science and Technology
-        </p>
-
-
-        <ul>
-
-          <li>
-            Tutored students in differential equations and engineering problem solving,
-            strengthening analytical modeling and clear technical explanation.
-          </li>
-
-        </ul>
-
-      </article>
-
-
+        <div>
+          <h3>Simulation &amp; engineering design</h3>
+          <ul>
+            <li>ANSYS Fluent &amp; Workbench (CFD, FEA, FSI)</li>
+            <li>COMSOL Multiphysics</li>
+            <li>SolidWorks &amp; Autodesk Inventor</li>
+            <li>QBlade (wind-turbine aerodynamics)</li>
+            <li>Mesh-sensitivity &amp; verification workflows</li>
+          </ul>
+        </div>
+        <div>
+          <h3>CAD &amp; infrastructure</h3>
+          <ul>
+            <li>AutoCAD (drawing production &amp; revision control)</li>
+            <li>Autodesk Civil 3D (utility alignments)</li>
+            <li>BIM-based documentation workflows</li>
+            <li>Underground utilities &amp; pipeline works</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Engineering practice</h3>
+          <ul>
+            <li>Structured technical reporting</li>
+            <li>Verification &amp; validation mindset</li>
+            <li>Trade-off studies &amp; figure-of-merit design</li>
+            <li>Field QA/QC (Al Hudayriat Island)</li>
+          </ul>
+        </div>
+      </div>
     </div>
-
   </div>
-
 </section>
 
 
-<section id="skills" class="section section-soft">
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="wrap section-grid">
+    <h2 id="contact-title" class="section-title">Contact</h2>
 
-  <div class="container">
-
-    <div class="section-heading">
-
-      <p class="section-kicker">Technical Skills</p>
-
-      <h2>Tools &amp; Methods</h2>
-
+    <div class="section-body">
+      <a class="contact__email" href="mailto:waleedshereef65@gmail.com">waleedshereef65<wbr>@gmail.com</a>
+      <dl class="contact__details">
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/walid-sherif-205522318/" rel="noopener">Walid Sherif</a></dd></div>
+        <div><dt>Location</dt><dd>Giza, Egypt</dd></div>
+      </dl>
     </div>
-
-
-    <div class="skills-grid">
-
-
-      <article class="expertise-card">
-
-        <h3>Power &amp; Energy Systems</h3>
-
-        <ul class="expertise-list">
-
-          <li>pandapower (load flow, N-1, short circuit)</li>
-
-          <li>PowerWorld Simulator</li>
-
-          <li>MATLAB / Simulink</li>
-
-          <li>Load-flow &amp; short-circuit analysis</li>
-
-          <li>Voltage &amp; thermal constraint studies</li>
-
-        </ul>
-
-      </article>
-
-
-      <article class="expertise-card">
-
-        <h3>Optimization &amp; Computational Engineering</h3>
-
-        <ul class="expertise-list">
-
-          <li>Python (NumPy, SciPy, pandas)</li>
-
-          <li>SCIP via PySCIPOpt (MILP)</li>
-
-          <li>SOC / conic branch-flow formulations</li>
-
-          <li>GA &amp; PSO metaheuristics (PyGAD, PySwarms)</li>
-
-          <li>Surrogate validation against AC power flow</li>
-
-        </ul>
-
-      </article>
-
-
-      <article class="expertise-card">
-
-        <h3>Power Electronics</h3>
-
-        <ul class="expertise-list">
-
-          <li>Inverter modulation (square, quasi-square, SHE)</li>
-
-          <li>Bipolar &amp; unipolar PWM design</li>
-
-          <li>FFT harmonic analysis &amp; THD evaluation</li>
-
-          <li>Multilevel inverter configurations</li>
-
-        </ul>
-
-      </article>
-
-
-      <article class="expertise-card">
-
-        <h3>Simulation &amp; Engineering Design</h3>
-
-        <ul class="expertise-list">
-
-          <li>ANSYS Fluent &amp; Workbench (CFD, FEA, FSI)</li>
-
-          <li>COMSOL Multiphysics</li>
-
-          <li>SolidWorks &amp; Autodesk Inventor</li>
-
-          <li>QBlade (wind-turbine aerodynamics)</li>
-
-          <li>Mesh-sensitivity &amp; verification workflows</li>
-
-        </ul>
-
-      </article>
-
-
-      <article class="expertise-card">
-
-        <h3>CAD &amp; Infrastructure</h3>
-
-        <ul class="expertise-list">
-
-          <li>AutoCAD (drawing production &amp; revision control)</li>
-
-          <li>Autodesk Civil 3D (utility alignments)</li>
-
-          <li>BIM-based documentation workflows</li>
-
-          <li>Underground utilities &amp; pipeline works</li>
-
-        </ul>
-
-      </article>
-
-
-      <article class="expertise-card">
-
-        <h3>Engineering Practice</h3>
-
-        <ul class="expertise-list">
-
-          <li>Structured technical reporting</li>
-
-          <li>Verification &amp; validation mindset</li>
-
-          <li>Trade-off studies &amp; figure-of-merit design</li>
-
-          <li>Field QA/QC (Al Hudayriat Island)</li>
-
-        </ul>
-
-      </article>
-
-
-    </div>
-
   </div>
-
 </section>
-
-
-<section id="leadership" class="section">
-
-  <div class="container">
-
-    <div class="section-heading">
-
-      <p class="section-kicker">Leadership &amp; Education</p>
-
-      <h2>Teams &amp; Academic Background</h2>
-
-    </div>
-
-
-    <div class="duo-grid">
-
-
-      <article class="expertise-card">
-
-        <h3>
-          Mechanical Team Head — Zewail City Racing Team
-        </h3>
-
-        <p class="experience-item__period">
-          Jan 2026 – Present
-        </p>
-
-        <p>
-          Lead the mechanical team across design coordination, subsystem integration, and technical
-          follow-up for the student racing program. Direct the work of mechanical subteams, set
-          engineering priorities, and contribute aerodynamic analysis to guide vehicle development.
-        </p>
-
-      </article>
-
-
-      <article class="expertise-card">
-
-        <h3>
-          Technical Head — AIAA Student Branch
-        </h3>
-
-        <p class="experience-item__period">
-          Jan 2026 – Present
-        </p>
-
-        <p>
-          Lead technical activities for 100+ students across engineering projects and research-oriented
-          initiatives. Deliver workshops, mentor project teams, and standardize documentation and
-          reporting practices across the branch.
-        </p>
-
-      </article>
-
-
-      <article class="expertise-card">
-
-        <h3>
-          B.Sc. Renewable Energy Engineering
-        </h3>
-
-        <p class="experience-item__period">
-          Zewail City University of Science and Technology
-        </p>
-
-        <p>
-          Undergraduate program covering power systems, renewable-energy conversion, power electronics,
-          thermal-fluid sciences, control, and engineering mathematics — with coursework projects in
-          power-system analysis, machine design, and computational simulation.
-        </p>
-
-      </article>
-
-
-      <article class="expertise-card">
-
-        <h3>Academic Recognition</h3>
-
-        <p class="experience-item__period">
-          Zewail City University
-        </p>
-
-        <p>
-          Provost's Honors Roll. Teaching assistantship in Ordinary Differential Equations alongside
-          degree coursework.
-        </p>
-
-      </article>
-
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<section id="contact" class="section section-soft">
-
-  <div class="container">
-
-    <div class="section-heading">
-
-      <p class="section-kicker">Contact</p>
-
-      <h2>Get in Touch</h2>
-
-    </div>
-
-
-    <div class="contact-card">
-
-      <p>
-        <strong>Email:</strong>
-        <a href="mailto:waleedshereef65@gmail.com">
-          waleedshereef65@gmail.com
-        </a>
-      </p>
-
-      <p>
-        <strong>Location:</strong>
-        Giza, Egypt
-      </p>
-
-      <p>
-        <strong>LinkedIn:</strong>
-        <a
-          href="https://www.linkedin.com/in/walid-sherif-205522318/"
-          target="_blank"
-          rel="noopener"
-        >
-          Walid Sherif
-        </a>
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-

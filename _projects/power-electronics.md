@@ -5,7 +5,7 @@ description: "MATLAB/Simulink analysis of a single-phase full-bridge inverter: s
 category: Power Electronics
 group: power-elec
 date_label: August 2026
-order: 3
+order: 4
 image: "/img/projects/power-electronics-inverter.png"
 pdf: "/projects/power_electronics_project.pdf"
 tools:

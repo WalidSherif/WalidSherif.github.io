@@ -5,9 +5,9 @@ description: Design and optimization study for transmitting 800 MW over 160 km w
 category: Power Systems
 group: power
 date_label: December 2024
-order: 4
+order: 5
 image: "/img/projects/transmission-line.png"
-pdf: "/projects/transmission-line.pdf"
+pdf: "/projects/TL%20DESIGN.pdf"
 tools:
   - MATLAB
   - Power Systems

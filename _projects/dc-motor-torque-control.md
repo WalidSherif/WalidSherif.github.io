@@ -3,9 +3,9 @@ layout: project
 title: DC Motor Torque Control
 description: Electrical modeling and comparison of torque-control strategies for a shunt DC motor under different control methods.
 category: Controls / Machines
-group: controls
+group: power-elec
 date_label: May 2025
-order: 11
+order: 12
 image: "/img/projects/dc-motor-torque-control.png"
 pdf: "/projects/DC_motor_with_torque_control-4.pdf"
 tools:

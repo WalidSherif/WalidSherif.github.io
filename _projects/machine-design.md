@@ -5,7 +5,7 @@ description: Machine-design project covering gear-ratio design, force and stress
 category: Mechanical Design
 group: mechanical
 date_label: May 2025
-order: 4
+order: 9
 image: "/img/projects/machine-design-gearbox.png"
 pdf: "/projects/MACHINE_DESIGN (1).pdf"
 tools:
