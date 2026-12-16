@@ -42,8 +42,11 @@
   /* A visible default keeps the site readable if observation is unavailable. */
   .entered { animation: lift .53s var(--ease) backwards }
   .portrait.entered .portrait-wave { animation: ink-in .72s .08s backwards }
+  /* A native page transition already blends the portraits when supported. */
+  .silhouette img { transition: transform .38s var(--ease), opacity .38s ease-in-out }
+  .theme-change .silhouette img { transition-property: transform }
   @media (hover: hover) and (pointer: fine) {
-    .portrait-wave, .silhouette img { transition: transform .38s var(--ease) }
+    .portrait-wave { transition: transform .38s var(--ease) }
     .portrait:hover .portrait-wave {
       transform: translate(calc(-12px * var(--look-x, 0)), calc(-9px * var(--look-y, 0)));
     }

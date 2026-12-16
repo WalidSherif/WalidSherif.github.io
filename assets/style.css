@@ -234,29 +234,40 @@ img { display: block; max-width: 100%; height: auto }
 .more[aria-expanded="true"] .icon { transform: rotate(180deg) }
 
 /* Background and experience */
-#about { overflow: clip }
+#about { overflow: clip; padding-block: 0; background: #f8f8f6 }
+[data-theme="dark"] #about { background: var(--tint) }
 .about-grid { grid-template-columns: 39% 56%; gap: 5% }
-.portrait { position: relative; aspect-ratio: 1 }
+.about-copy { padding-block: clamp(3.3rem, 4vw, 4rem) }
+.portrait {
+  position: relative; aspect-ratio: 1 / .895; place-self: end center;
+  width: 119%; margin-left: -7%; --backlight: #ddcbb261; color: #7e74666b;
+}
+[data-theme="dark"] .portrait { --backlight: #e5cfb53d; color: #e5b38773 }
 .portrait::before {
-  content: ""; position: absolute; inset: 20% 10% 0; border-radius: 50%;
-  background: linear-gradient(145deg, #d7e5fb, #e3ebf780);
+  content: ""; position: absolute; inset: -10% -16% -16%; pointer-events: none;
+  background: radial-gradient(ellipse 48% 49%, var(--backlight), transparent);
 }
-[data-theme="dark"] .portrait::before { background: linear-gradient(145deg, #524d45, #3d383180) }
 .portrait-wave {
-  position: absolute; width: 138%; top: 31%; left: -26%; pointer-events: none;
-  color: color-mix(in srgb, var(--accent) 37%, transparent);
-  mask-image: linear-gradient(90deg, transparent, black 20%, black 76%, transparent);
+  position: absolute; width: 121%; top: 33%; left: -16%; pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, black 23%, black 69%, transparent 96%);
 }
-/* Keep the shirt on the lower arc and leave the crown free above it. */
-.silhouette {
-  position: relative; display: block; width: 80%; margin-inline: auto; overflow: hidden;
-  border-radius: 0 0 50% 50% / 0 0 40% 40%;
-}
+.silhouette { position: absolute; inset: 0 }
 .silhouette img {
-  width: 125%; max-width: none; margin-left: -12.5%; transform-origin: center bottom;
-  filter: drop-shadow(9px 10px 12px #0b224336);
+  position: absolute; top: 0; left: 0; width: 100%; transform-origin: center bottom;
+  filter: drop-shadow(10px 8px 14px #2d211220);
 }
-[data-theme="dark"] .silhouette img { filter: drop-shadow(9px 10px 12px #0b090666) }
+/* Match the eye line and scale of the two photographs independently of hover motion. */
+.silhouette .in-blazer { width: 94.5%; left: 1.66%; top: -2.6% }
+.silhouette .in-shirt { filter: drop-shadow(9px 10px 12px #0b090666) }
+[data-theme="dark"] .in-blazer, :root:not([data-theme="dark"]) .in-shirt { opacity: 0 }
+@media (max-width: 1199px) {
+  .portrait { align-self: center; width: 110%; margin-left: -5% }
+  .silhouette { clip-path: inset(-10% -20% 0) }
+  .portrait::after {
+    content: ""; position: absolute; bottom: 0; left: -10%; right: -10%; height: 1px;
+    background: linear-gradient(90deg, transparent, #8e84777a 18%, #8e84777a 82%, transparent);
+  }
+}
 .about-copy > p + p { margin-top: .8rem }
 .education { margin-top: 1.6rem; padding-top: 1.5rem; border-top: 1px solid var(--strong-line); font-size: .965rem }
 .education h3 { margin-bottom: .45rem }
@@ -418,9 +429,11 @@ details.highlights { padding-block: 1rem; border-block: 1px solid var(--line) }
   .research-grid, .about-grid { max-width: 650px }
   .virginia { width: 100% }
   .research-copy > p:not(.eyebrow) { max-width: none }
-  #about { padding-top: 1.4rem }
+  #about { padding-block: 1.4rem var(--section) }
   .about-grid { gap: 1.9rem }
-  .portrait { width: min(345px, 90%); align-self: center }
+  .about-copy { padding: 0 }
+  .portrait { width: min(348px, 92%); margin: 0 }
+  .portrait-wave { width: 140%; left: -20% }
   .skills dl div { gap: .4rem }
   .header-contact { min-height: 38px }
   .contact { background-image: repeating-radial-gradient(ellipse 60% 150% at 114% 160%,transparent 0 20px,#99bcff22 20.5px,transparent 21.5px) }
