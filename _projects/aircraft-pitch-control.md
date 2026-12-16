@@ -5,7 +5,7 @@ description: Classical-control design project for aircraft pitch dynamics using 
 category: Controls
 group: controls
 date_label: May 2025
-order: 6
+order: 11
 image: "/img/projects/advanced-control-aircraft.png"
 pdf: "/projects/control_project-3.pdf"
 tools:

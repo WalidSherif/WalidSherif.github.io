@@ -5,7 +5,7 @@ description: Real-time motor-speed control project using system identification, 
 category: Controls
 group: controls
 date_label: 2025–2026
-order: 5
+order: 10
 image: "/img/projects/motor-speed-control.png"
 pdf: "/projects/Adv_Control_Project_Report%20%281%29.pdf"
 tools:

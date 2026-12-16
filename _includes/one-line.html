@@ -1,0 +1,39 @@
+<svg class="one-line{% if include.class %} {{ include.class }}{% endif %}" viewBox="0 0 1120 220" role="img" aria-label="Single-line diagram of a small power network: two generators feed six buses through a transformer and transmission branches, ending at a data-center load.">
+  <g class="ol-branches" fill="none">
+    <path style="--d:0"   pathLength="1" d="M58 110H100" />
+    <path style="--d:1"   pathLength="1" d="M100 110H176M224 110H320" />
+    <path style="--d:2"   pathLength="1" d="M320 80H560" />
+    <path style="--d:2.4" pathLength="1" d="M320 150H560" />
+    <path style="--d:3"   pathLength="1" d="M560 85H800" />
+    <path style="--d:3.4" pathLength="1" d="M560 155H700V140H800" />
+    <path style="--d:4"   pathLength="1" d="M800 110H1040" />
+    <path style="--d:1.6" pathLength="1" d="M560 180V196" />
+  </g>
+  <g class="ol-transformer" fill="none">
+    <circle cx="188" cy="110" r="14" />
+    <circle cx="212" cy="110" r="14" />
+  </g>
+  <g class="ol-gens" fill="none">
+    <circle cx="40" cy="110" r="18" />
+    <path d="M30 110c3-7 7-7 10 0s7 7 10 0" />
+    <circle cx="560" cy="200" r="14" transform="translate(0 0)" />
+    <path d="M552 200c2.4-5.5 5.6-5.5 8 0s5.6 5.5 8 0" />
+  </g>
+  <g class="ol-buses">
+    <path style="--d:0.5" d="M100 60V160" />
+    <path style="--d:1.5" d="M320 50V170" />
+    <path style="--d:2.5" d="M560 55V110" />
+    <path style="--d:2.9" d="M560 130V180" />
+    <path style="--d:3.5" d="M800 60V160" />
+    <path style="--d:4.5" d="M1040 70V150" />
+  </g>
+  <g class="ol-loads" fill="none">
+    <path d="M320 170V196M313 188l7 9 7-9" />
+    <path d="M800 160V186M793 178l7 9 7-9" />
+  </g>
+  <g class="ol-dc">
+    <path class="ol-dc__line" pathLength="1" d="M1040 110H1086" fill="none" />
+    <path class="ol-dc__head" d="M1084 100l16 10-16 10z" />
+    <text x="1104" y="54" text-anchor="end">Data-center load</text>
+  </g>
+</svg>
