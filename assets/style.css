@@ -235,8 +235,8 @@ img { display: block; max-width: 100%; height: auto }
 
 /* Background and experience */
 .about-grid { grid-template-columns: 34% 56%; gap: 10% }
-.portrait { border-radius: 12px; overflow: hidden; aspect-ratio: 1 / 1.17; background: var(--line) }
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 60%; transform-origin: 74% 51%; transform: scale(1.38) }
+.portrait { border-radius: 12px; overflow: hidden; aspect-ratio: 1; background: var(--line) }
+.portrait img { width: 100%; height: 100%; object-fit: cover }
 .about-copy > p + p { margin-top: .8rem }
 .education { margin-top: 1.6rem; padding-top: 1.5rem; border-top: 1px solid var(--strong-line); font-size: .965rem }
 .education h3 { margin-bottom: .45rem }
@@ -398,8 +398,7 @@ details.highlights { padding-block: 1rem; border-block: 1px solid var(--line) }
   .research-grid, .about-grid { max-width: 650px }
   .virginia { width: 100% }
   .research-copy > p:not(.eyebrow) { max-width: none }
-  .portrait { width: min(300px,60%); aspect-ratio: 1.25 }
-  .portrait img { object-position: 62% 47% }
+  .portrait { width: min(300px, 75%); align-self: flex-start }
   .skills dl div { gap: .4rem }
   .header-contact { min-height: 38px }
   .contact { background-image: repeating-radial-gradient(ellipse 60% 150% at 114% 160%,transparent 0 20px,#99bcff22 20.5px,transparent 21.5px) }
@@ -453,7 +452,6 @@ details.highlights { padding-block: 1rem; border-block: 1px solid var(--line) }
   .map-label { font-size: .67rem }
   .virginia figcaption { font-size: .8rem; column-gap: .75rem }
   .virginia figcaption span:nth-child(odd) { font-size: 1rem }
-  .portrait { width: 63% }
   #copy-status { width: 100% }
 }
 @media (max-width: 385px) {
