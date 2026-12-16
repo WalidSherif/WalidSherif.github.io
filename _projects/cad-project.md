@@ -1,11 +1,15 @@
 ---
 layout: project
 title: HAWT Blade CFD, One-Way FSI, and Modal Analysis
-description: Integrated CAE workflow for a NACA 2424 horizontal-axis wind turbine blade combining 3D CFD, one-way FSI, and modal analysis.
+short_title: "Wind turbine blade vibration"
+summary: "At 400 rpm, our model put the first blade mode at 28.2 Hz, above the 20 Hz blade-passing frequency."
+description: "How much does a wind turbine blade bend under aerodynamic loads, and could the rotor excite a resonance? This study combines flow, structural and vibration analyses in ANSYS."
+image_alt: "Velocity contours and vectors show speeds increasing from the roots to the tips of the three turbine blades."
 category: Mechanical / CFD
 group: mechanical
+work_type: Team project
 date_label: January 2026
-order: 6
+order: 2
 image: "/img/projects/cad-project.png"
 pdf: "/projects/CAD_Project%20%285%29.pdf"
 tools:
@@ -21,6 +25,8 @@ highlights:
 result: "Built an integrated CFD, one-way FSI, and modal-analysis workflow for a NACA 2424 wind-turbine blade."
 ---
 
-This project developed a complete CAE workflow for the analysis of a horizontal-axis wind turbine blade. The work combined aerodynamic simulation, structural loading transfer, and modal evaluation to study both performance and mechanical reliability.
+## How close was the rotor to resonance?
 
-A three-dimensional CFD model was used to estimate the pressure distribution on the blade, then those loads were transferred to the structural domain using one-way fluid-structure interaction. The final step examined natural frequencies and possible resonance risk under operating conditions.
+We transferred air pressure from a flow simulation to a structural model of a NACA 2424 blade. At 400 rpm the rotor turns 6.67 times per second. With three blades, that gives a blade-passing frequency of 20 Hz.
+
+The first natural frequency of the loaded blade was 28.2 Hz. The fourth harmonic of rotation, at about 26.7 Hz, sits much closer. That makes higher harmonics worth checking under turbulent or uneven inflow.

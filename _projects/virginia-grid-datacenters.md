@@ -1,7 +1,9 @@
 ---
 layout: project
 title: "AC-Constrained Data-Center Siting: A Synthetic Virginia Study"
-description: "Co-authored with Tarek Hany and Dr. Alaa Selim. Submitted to the 2027 IEEE Power & Energy Society General Meeting (PESGM). Combines load-dependent regional network models, mixed-integer siting, and AC power-flow feedback."
+short_title: "Data-center siting in Virginia"
+summary: "Our team verified a 719.55 MW placement on both a regional model and the full 70,000-bus synthetic grid."
+description: "With Tarek Hany and Dr. Alaa Selim, I studied where data centers could connect to a synthetic Virginia grid without exceeding voltage or thermal limits."
 category: Power Systems Research
 group: power
 date_label: "2026 · Manuscript submitted to IEEE PESGM 2027"
@@ -29,7 +31,7 @@ highlights:
 
 **Status:** Submitted to the **2027 IEEE Power & Energy Society General Meeting (PESGM)**.
 
-This collaborative research with Tarek Hany and Dr. Alaa Selim examines where large data-center requests can connect to a transmission network while respecting AC voltage and thermal limits. The study combines regional network modeling, discrete siting decisions, and iterative electrical validation.
+A data center can put pressure on equipment far from its connection point. In our study, voltage at a 345 kV bus near Roanoke set the main limit. We wanted to know whether a smaller regional model could capture effects like this while making the search faster.
 
 ## 1. Network Preparation and Regional Modeling
 
@@ -69,4 +71,3 @@ A separate screen examines 10,326 single-branch outages. Its findings show that 
 This is a study of spare capacity at a **synthetic operating point**, not a measurement of actual available interconnection capacity in Virginia. The main case does not include N-1 security or per-substation connection caps. The algorithm finds AC-feasible placements without claiming global optimality.
 
 The study demonstrates how regional network models can accelerate repeated AC evaluations while retaining the external system's response to new loads. It also quantifies the value of county-level siting flexibility and identifies constraints far from the proposed connections.
-

@@ -1,11 +1,15 @@
 ---
 layout: project
 title: Motor Speed Controller with Integral Action
-description: Real-time motor-speed control project using system identification, state-space feedback, and integral action with hardware validation.
+short_title: "Real-time DC motor speed control"
+summary: "Our Arduino controller tracked repeated changes between rest and about 130 rpm on a real DC motor."
+description: "An Arduino controller uses encoder feedback and integral action to hold the target speed. Its design builds on a motor model fitted to experimental data."
+image_alt: "Measured motor speed rises to about 130 rpm and returns to rest in three consecutive test cycles."
 category: Controls
 group: controls
+work_type: Team project
 date_label: 2025–2026
-order: 10
+order: 6
 image: "/img/projects/motor-speed-control.png"
 pdf: "/projects/Adv_Control_Project_Report%20%281%29.pdf"
 tools:
@@ -21,6 +25,8 @@ highlights:
 result: "Achieved stable closed-loop motor-speed tracking through identified modeling, state feedback, and integral action."
 ---
 
-This project focused on real-time speed control of a DC motor using experimental modeling and state-space controller design. A first-order model was identified from measured data, then used to build a feedback controller with integral action.
+## What happened on the bench
 
-The controller was implemented through hardware interfacing and validated experimentally. The work emphasized practical control implementation, real-time testing, and interpretation of closed-loop performance.
+The encoder signal showed ripple from sampling and quantization. Filtering the measured speed gave the controller a cleaner feedback signal. We used a first-order model fitted to the motor to choose the feedback and integral gains.
+
+One test exposed a limit of the controller. When the actuator saturated, the integral term kept building up and the motor stayed near full speed. The report examines ways to prevent that buildup.

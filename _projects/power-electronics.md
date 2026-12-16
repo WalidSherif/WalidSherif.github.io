@@ -1,11 +1,15 @@
 ---
 layout: project
 title: "Single-Phase Inverter Modulation & Harmonic Analysis"
-description: "MATLAB/Simulink analysis of a single-phase full-bridge inverter: square-wave and quasi-square-wave conduction, selective harmonic elimination solved by Newton-Raphson, bipolar and unipolar PWM design at minimum switching frequency, and multilevel extension — evaluated by FFT harmonic analysis and THD."
+short_title: "Single-phase inverter harmonics"
+summary: "Unipolar PWM met the 10% current distortion limit at a 550 Hz carrier frequency, while bipolar PWM required 1.9 kHz."
+description: "How slowly can an inverter switch and still meet its power quality targets? MATLAB and Simulink tests compare switching strategies for a 16 V fundamental and a 10% limit on current distortion."
+image_alt: "Simulated inverter waveform with rapid oscillations inside a repeating sinusoidal envelope."
 category: Power Electronics
 group: power-elec
+work_type: Individual project
 date_label: August 2026
-order: 4
+order: 3
 image: "/img/projects/power-electronics-inverter.png"
 pdf: "/projects/power_electronics_project.pdf"
 tools:
@@ -71,7 +75,9 @@ order. Results: **unipolar PWM needs only mf = 11** (550 Hz carrier, 9.33% THD) 
 requires mf = 38** (1.9 kHz carrier, 9.86% THD) — quantifying unipolar's harmonic advantage in
 switching-loss terms.
 
-## Comparison of Implemented Configurations
+## Comparison of implemented configurations
+
+The percentages above are estimates from the MATLAB frequency sweep. The table gives the separate waveform analysis for each simulated configuration. Both methods put the two selected designs below the 10% current distortion limit.
 
 | Technique | V1 (V) | THDi (%) | THDv (%) |
 |---|---:|---:|---:|
@@ -87,10 +93,3 @@ switching-loss terms.
 The table exposes the engineering trade-off directly: high-carrier PWM minimizes current THD but
 pushes harmonic energy into the voltage spectrum at sideband frequencies, while low-carrier designs
 meet the same current-THD ceiling with an order of magnitude less switching.
-
-## Engineering Significance
-
-Demonstrates power-electronics fundamentals end to end: inverter topologies, modulation theory,
-numerical solution of harmonic-elimination equations, PWM design against explicit power-quality
-constraints, and FFT-based harmonic analysis — the converter knowledge that underpins inverter-based
-renewable generation and data-center power infrastructure.

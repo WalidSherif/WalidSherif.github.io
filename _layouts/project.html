@@ -1,61 +1,92 @@
 ---
 layout: default
 ---
-
-<article class="project-page">
-  <header class="wrap project-head">
-    <a class="back-link" href="{{ '/' | relative_url }}#projects">Back to all projects</a>
-
-    {% if page.category %}<p class="project-head__category">{{ page.category }}</p>{% endif %}
-    <h1 class="project-head__title">{{ page.title }}</h1>
-    {% if page.description %}<p class="project-head__desc">{{ page.description }}</p>{% endif %}
-
-    <dl class="project-facts">
-      {% if page.date_label %}<div><dt>Date</dt><dd>{{ page.date_label }}</dd></div>{% endif %}
-      {% if page.tools %}<div><dt>Tools</dt><dd>{{ page.tools | join: ", " }}</dd></div>{% endif %}
-      {% if page.result %}<div class="project-facts__result"><dt>Key result</dt><dd>{{ page.result }}</dd></div>{% endif %}
-    </dl>
-
-    <div class="actions">
-      {% if page.pdf %}<a class="btn btn--solid" href="{{ page.pdf | relative_url }}" target="_blank" rel="noopener">Open the report (PDF)</a>{% endif %}
-      <a class="btn" href="mailto:waleedshereef65@gmail.com">Email Walid</a>
+{% assign study = false %}
+{% if page.url contains "virginia-grid-datacenters" %}{% assign study = true %}{% endif %}
+<article class="case">
+  <header class="case-head tint">
+    <div class="wrap">
+      <a class="back" href="{{ '/' | relative_url }}#projects">{% include icon.html name="left" %} All projects</a>
+      <div class="case-intro{% if study %} case-study{% endif %}">
+        <div>
+          <p class="eyebrow">{{ page.category }}</p>
+          <h1>{{ page.title | escape }}</h1>
+          <p class="intro">{{ page.description }}</p>
+          <p class="case-date">{% if page.work_type %}{{ page.work_type }} · {% endif %}{{ page.date_label }}</p>
+          <div class="actions">
+            {% if page.pdf %}
+              <a class="btn primary" href="{{ page.pdf | relative_url }}" target="_blank" rel="noopener">Open report (PDF) {% include icon.html name="external" %}</a>
+            {% else %}
+              <a class="btn primary" href="#findings">See results {% include icon.html name="down" %}</a>
+            {% endif %}
+            <a class="btn" href="mailto:{{ site.email }}?subject={{ page.short_title | url_encode | replace: '+', '%20' }}">{% include icon.html name="mail" %} Email Walid</a>
+          </div>
+        </div>
+        {% if study %}{% include virginia.html %}{% endif %}
+      </div>
     </div>
   </header>
 
-  <div class="wrap">
-    <figure class="project-figure">
-      {% if page.image %}
-        <img src="{{ page.image | relative_url }}" alt="Figure from {{ page.title }}">
-      {% else %}
-        <div class="project-figure__diagram">{% include one-line.html class="one-line--card" %}</div>
+  <div class="wrap case-body">
+    <aside class="case-aside">
+      <h2 class="kicker">Tools &amp; methods</h2>
+      <ul>{% for tool in page.tools %}<li>{{ tool }}</li>{% endfor %}</ul>
+      {% if page.pdf %}<a class="text-link" href="#report">Report preview {% include icon.html name="down" %}</a>{% endif %}
+    </aside>
+    <div class="case-main">
+      <div id="findings">
+        <h2>Key result</h2>
+        <p class="finding">{{ page.summary }}</p>
+
+        {% if study %}
+        <figure class="comparison">
+          <figcaption>How much load could each siting pattern support?</figcaption>
+          <div class="comparison-row"><span>Fixed sites</span><strong>572.8 MW</strong></div>
+          <div class="track"><span style="width:78.79%"></span></div>
+          <div class="comparison-row"><span>Flexible sites within each county</span><strong>727.0 MW</strong></div>
+          <div class="track"><span></span></div>
+          <p>Siting flexibility raised the modeled hosting limit by 26.9%. We scaled each pattern until the first network constraint became binding. The 719.55 MW result comes from accepting whole requests.</p>
+        </figure>
+        {% elsif page.image %}
+          {% unless content contains page.image %}
+            <figure class="case-figure">
+              <a href="{{ page.image | relative_url }}" target="_blank" rel="noopener">
+                <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}">
+                <span>Open full figure {% include icon.html name="external" %}</span>
+              </a>
+            </figure>
+          {% endunless %}
+        {% endif %}
+      </div>
+      {% if page.metrics %}
+        <dl class="metrics">
+          {% for metric in page.metrics %}
+            <div><dt>{{ metric.label }}</dt><dd>{{ metric.value }}</dd></div>
+          {% endfor %}
+        </dl>
       {% endif %}
-    </figure>
-  </div>
-
-  <div class="wrap project-body">
-    {% if page.highlights %}
-      <section class="project-section" aria-labelledby="highlights-title">
-        <h2 id="highlights-title">Highlights</h2>
-        <ul class="highlights">
-          {% for item in page.highlights %}<li>{{ item }}</li>{% endfor %}
-        </ul>
-      </section>
-    {% endif %}
-
-    {% assign trimmed = content | strip %}
-    {% if trimmed != "" %}
-      <section class="project-section prose prose--doc"{% unless content contains "<h2" %} aria-labelledby="summary-title"{% endunless %}>
-        {% unless content contains "<h2" %}<h2 id="summary-title">Summary</h2>{% endunless %}
-        {{ content }}
-      </section>
-    {% endif %}
-
-    {% if page.pdf %}
-      <section class="project-section report" aria-labelledby="report-title">
-        <h2 id="report-title">Full report</h2>
-        <p class="report__note">The report opens in your browser's PDF viewer. <a href="{{ page.pdf | relative_url }}" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
-        <iframe class="report__frame" src="{{ page.pdf | relative_url }}" title="{{ page.title }} report (PDF)" loading="lazy"></iframe>
-      </section>
-    {% endif %}
+      {% if page.highlights and study == false %}
+        <details class="highlights">
+          <summary>Technical highlights</summary>
+          <ul>{% for item in page.highlights %}<li>{{ item }}</li>{% endfor %}</ul>
+        </details>
+      {% endif %}
+      <div class="prose">{{ content }}</div>
+      {% if page.pdf %}
+        <section class="report" id="report">
+          <h2>Full report</h2>
+          <a class="text-link" href="{{ page.pdf | relative_url }}" target="_blank" rel="noopener">Open PDF in a new tab {% include icon.html name="external" %}</a>
+          <iframe src="{{ page.pdf | relative_url }}" title="{{ page.title | escape }} report (PDF)" loading="lazy"></iframe>
+        </section>
+      {% endif %}
+      <div class="case-bottom">
+        <a class="text-link" href="{{ '/' | relative_url }}#projects">{% include icon.html name="left" %} All projects</a>
+        {% assign projects = site.projects | sort: "order" %}
+        {% for item in projects %}{% if item.url == page.url %}
+          {% assign next = projects[forloop.index] | default: projects.first %}
+          <a class="text-link" href="{{ next.url | relative_url }}" aria-label="Next project, {{ next.short_title | escape }}">Next project {% include icon.html name="right" %}</a>
+        {% endif %}{% endfor %}
+      </div>
+    </div>
   </div>
 </article>

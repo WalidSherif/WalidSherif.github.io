@@ -1,0 +1,20 @@
+<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{% case include.name %}
+{% when "right" %}<path d="M4 12h16m-7-7 7 7-7 7"/>
+{% when "left" %}<path d="M20 12H4m7-7-7 7 7 7"/>
+{% when "up" %}<path d="M12 20V4m-7 7 7-7 7 7"/>
+{% when "down" %}<path d="M12 4v16m-7-7 7 7 7-7"/>
+{% when "external" %}<path d="M5 19 19 5M6 5h13v13"/>
+{% when "moon" %}<path d="M20.9 13A9.1 9.1 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
+{% when "sun" %}<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+{% when "pin" %}<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+{% when "mail" %}<rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6.5 9 7 9-7"/>
+{% when "linkedin" %}<path fill="currentColor" stroke="none" d="M20.45 2H3.55C2.7 2 2 2.67 2 3.5v17C2 21.33 2.7 22 3.55 22h16.9c.85 0 1.55-.67 1.55-1.5v-17c0-.83-.7-1.5-1.55-1.5ZM8 19H5V9.45h3ZM6.5 8.15a1.73 1.73 0 1 1 0-3.46 1.73 1.73 0 0 1 0 3.46ZM19 19h-3v-4.66c0-1.11-.02-2.54-1.55-2.54-1.56 0-1.8 1.22-1.8 2.46V19h-3V9.45h2.88v1.3h.04a3.18 3.18 0 0 1 2.86-1.58c3.04 0 3.57 2 3.57 4.59Z"/>
+{% when "github" %}<path fill="currentColor" stroke="none" d="M12 1.2a11.1 11.1 0 0 0-3.5 21.63c.55.1.76-.24.76-.54v-2.08c-3.09.67-3.74-1.31-3.74-1.31-.5-1.27-1.23-1.61-1.23-1.61-1.01-.69.08-.67.08-.67 1.11.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.95 0 0 .93-.3 3.05 1.14a10.6 10.6 0 0 1 5.56 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.54.22 2.67.11 2.95a4.28 4.28 0 0 1 1.14 2.98c0 4.26-2.6 5.19-5.07 5.47.4.34.75 1.01.75 2.05v3.04c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 1.2Z"/>
+{% when "grid" %}<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+{% when "menu" %}<path d="M3 7h18M3 17h18"/>
+{% when "close" %}<path d="M5 5l14 14M5 19 19 5"/>
+{% when "copy" %}<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/>
+{% when "check" %}<path d="m4 12 5 5L20 6"/>
+{% endcase %}
+</svg>

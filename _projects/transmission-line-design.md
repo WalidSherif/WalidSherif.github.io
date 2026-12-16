@@ -1,11 +1,15 @@
 ---
 layout: project
 title: High-Voltage Transmission Line Design Study
-description: Design and optimization study for transmitting 800 MW over 160 km with comparison across candidate voltage levels.
+short_title: "Designing a 160 km transmission line"
+summary: "Of the three options I tested, a 765 kV line had the lowest modeled losses for delivering 800 MW over 160 km."
+description: "The MATLAB study compares 345, 500 and 765 kV lines to see how conductor choice and bundling affect losses, voltage regulation and thermal limits."
+image_alt: "Plots compare efficiency with power factor and delivered power. Efficiency falls as delivered power rises from 200 to 800 MW."
 category: Power Systems
 group: power
+work_type: Individual project
 date_label: December 2024
-order: 5
+order: 8
 image: "/img/projects/transmission-line.png"
 pdf: "/projects/TL%20DESIGN.pdf"
 tools:
@@ -20,6 +24,8 @@ highlights:
 result: "Designed a transmission solution for delivering 800 MW over 160 km and identified the most effective voltage-level configuration."
 ---
 
-This project addressed the design of a long-distance high-voltage transmission line for large-scale power delivery. Different voltage levels and conductor configurations were evaluated to determine the most effective design from both technical and operational perspectives.
+## Comparing voltage levels
 
-The study used MATLAB-based calculations to compare losses, regulation, efficiency, and line limits, then selected an optimized configuration based on the full engineering trade-off.
+I tested 345, 500 and 765 kV designs under the same 800 MW power delivery requirement. The design brief limited both power losses and voltage variation to 10%.
+
+The 765 kV option reduced losses and improved voltage regulation, but required a higher upfront investment. The report compares conductor arrangements and shows how the results varied with power factor and receiving-end load.

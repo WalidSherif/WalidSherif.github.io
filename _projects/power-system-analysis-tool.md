@@ -1,11 +1,15 @@
 ---
 layout: project
 title: "Power System Analysis Tool — Load Flow & Short-Circuit Study"
-description: "Five-bus power-system study with a from-scratch Newton-Raphson load flow in MATLAB, cross-validated against PowerWorld Simulator: transformer tap studies, stressed-loading analysis, and three-phase short-circuit calculation via Zbus with Xd'' = 0.2 pu."
+short_title: "Five-bus power flow and fault analysis"
+summary: "My MATLAB solver converged in five iterations and matched PowerWorld voltage magnitudes to four decimal places."
+description: "A Newton–Raphson solver models power flow on a five-bus grid. The study also examines transformer tap settings, heavy loading and three-phase faults."
+image_alt: "Single-line diagram of two generators feeding a five-bus grid through transformers, with 400 MW and 80 MW loads."
 category: Power Systems
 group: power
-date_label: May 2026
-order: 3
+work_type: Individual project
+date_label: "2026"
+order: 7
 image: "/img/projects/power-system-analysis-tool.png"
 pdf: "/projects/powersystemproject.pdf"
 tools:
@@ -23,7 +27,7 @@ metrics:
     label: "3-phase fault current at generator bus 3"
 highlights:
   - "Implemented the Newton-Raphson load flow from first principles in MATLAB: Ybus formation, Jacobian assembly, mismatch equations, and bus classification (slack / PV / PQ) on a five-bus system with a 100 MVA base and 15/345 kV voltage levels."
-  - "Cross-validated every result against PowerWorld Simulator: bus voltages matched to 4 decimal places; slack reactive power within 0.22 Mvar; active-power loss difference traced to line-charging and transformer-modeling details."
+  - "Cross-validated every result against PowerWorld Simulator: bus voltage magnitudes matched to 4 decimal places; slack reactive power within 0.22 Mvar; active-power loss difference traced to line-charging and transformer-modeling details."
   - "Quantified transformer tap sensitivity: moving T1 between 0.99 and 1.01 shifts slack reactive power by 16–17 Mvar while slack active power moves less than 1 MW."
   - "Demonstrated voltage-collapse risk under stress: doubling the Bus 2 load to 800 MW + 280 Mvar drops its voltage to 0.8244 pu and raises system losses from ~11.8 MW to 41.6 MW."
   - "Computed bolted three-phase fault currents via the Zbus method with Xd'' = 0.2 pu subtransient reactances: 9.43 pu (36.28 kA) at generator bus 3 versus 7.19 pu (1.20 kA) at the electrically remote 345 kV bus 2."
@@ -46,7 +50,7 @@ load buses. System base: 100 MVA.
 
 The MATLAB Newton-Raphson implementation converges in **5 iterations**. Base-case results: all bus
 voltages within 0.98–1.05 pu; MATLAB system loss 6.10 MW versus PowerWorld's 11.82 MW — the gap
-attributed to line-charging and transformer-modeling differences, with all bus voltages matching to
+attributed to line-charging and transformer-modeling differences, with all bus voltage magnitudes matching to
 four decimals. The **tap study** on transformer T1 (0.99 / 1.00 / 1.01) confirms taps act mainly on
 reactive distribution: slack QG shifts ∓16–17 Mvar per 1% tap step while PG moves under 1 MW.
 
@@ -62,8 +66,6 @@ method, bolted three-phase faults give **36.28 kA at bus 3** (directly connected
 **1.20 kA at bus 2** (electrically remote, 345 kV base). The kA contrast also illustrates the role of
 voltage base on per-unit current conversion.
 
-## Engineering Significance
+## What the comparison tells us
 
-Demonstrates command of power-system fundamentals at the algorithm level — not just tool usage:
-Ybus/Jacobian construction, iterative solution of nonlinear power-flow equations, validation
-methodology against industry software, and symmetrical fault calculation via Zbus.
+Agreement on bus voltage magnitudes was only part of the check. The models differed by 5.72 MW in real power losses, so matching voltages alone could have hidden an important difference. I would check the line charging and transformer parameters before using either model to estimate energy losses.

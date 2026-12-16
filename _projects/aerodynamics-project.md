@@ -1,11 +1,15 @@
 ---
 layout: project
 title: Joukowski Airfoil Flow Simulation and Analysis
-description: MATLAB-based aerodynamic analysis of a Joukowski airfoil with streamline, velocity, pressure, lift, and moment evaluation.
+short_title: "Flow over a Joukowski airfoil"
+summary: "I modeled airflow at 125 m/s in MATLAB and tracked how the angle of attack changed lift and pitching moment."
+description: "How does a curved airfoil redirect the flow around it? A potential flow model links the pressure distribution on a 1.25 m airfoil to its lift and pitching moment."
+image_alt: "At a 6° angle of attack, streamlines crowd above the leading edge, where the velocity map shows the fastest flow."
 category: Mechanical / CFD
 group: mechanical
+work_type: Individual project
 date_label: January 2026
-order: 8
+order: 9
 image: "/img/projects/aerodynamics-airfoil.png"
 result: "Modeled subsonic aerodynamic flow at 125 m/s over a 1.25 m chord Joukowski airfoil."
 pdf: "/projects/aerodynamics_project_2.pdf%282%29.pdf"
@@ -20,6 +24,8 @@ highlights:
   - Presented numerical and visual interpretation of lift and moment trends versus angle of attack.
 ---
 
-This project focused on analytical airfoil generation and computational flow analysis for a Joukowski airfoil using MATLAB. The work examined flow structure, velocity distribution, pressure behavior, and aerodynamic performance indicators under subsonic conditions.
+## From a circle to an airfoil
 
-The study combined mathematical modeling with engineering interpretation to evaluate how the airfoil geometry and angle of attack affect lift and moment characteristics. Numerical outputs and visualizations were used to support the final aerodynamic analysis.
+I used the Joukowski transformation to generate a 1.25 m airfoil with 11% thickness and 4.25% camber. I then calculated streamlines and surface pressure at different angles of attack.
+
+The flow plot shows how the streamlines bunch together above the leading edge. Integrating the pressure over the surface relates this local change in speed to the overall lift and pitching moment.

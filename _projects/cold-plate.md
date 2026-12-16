@@ -1,11 +1,15 @@
 ---
 layout: project
 title: Cold Plate Thermal Management Design Study
-description: Comparative cold-plate design study for power-electronics cooling with thermal, hydraulic, and material-efficiency evaluation.
+short_title: "Liquid cooling for power electronics"
+summary: "Our preliminary simulations ranked a hybrid pin-fin and channel design first among ten options for a 350 W heat load."
+description: "The challenge was to cool power electronics without adding excess weight or making coolant harder to pump. We used Python to screen ten designs before investigating the cooling geometry in COMSOL."
+image_alt: "Temperature maps show cooler surfaces and lower peak temperatures for both optimized cold plates."
 category: Mechanical / CFD
 group: mechanical
+work_type: Team project
 date_label: May 2025
-order: 7
+order: 5
 image: "/img/projects/cold-plate.png"
 pdf: "/projects/cold_plate.pdf"
 tools:
@@ -21,6 +25,8 @@ highlights:
 result: "Compared 10 candidate concepts and selected the best-performing cold-plate design for 350 W thermal management."
 ---
 
-This project investigated a cold-plate thermal-management solution for high-power electronic cooling. Multiple internal channel and fin concepts were compared using a structured screening process based on both thermal and hydraulic performance.
+## Why the coolest design came second
 
-The study combined simulation, engineering calculations, and trade-off analysis to identify a practical design with strong cooling capability and acceptable pressure-drop characteristics. The final report documented assumptions, design constraints, and concept selection logic.
+Microchannels had the lowest simulated thermal resistance, but they required a pressure drop of **6.01 kPa**. The hybrid design needed **3.50 kPa** and used about **20 g less material**.
+
+We gave thermal resistance 40% of the score, pressure drop 30% and mass 30%. The hybrid layout ranked first on that combined measure. These values come from the preliminary design comparison.

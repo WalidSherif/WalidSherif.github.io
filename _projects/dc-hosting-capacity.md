@@ -1,11 +1,14 @@
 ---
 layout: project
 title: "Protection-Aware Data-Center Hosting Capacity — IEEE 33 & 118"
-description: "Foundation of the data-center research: large-load hosting capacity and protection screening on the IEEE 33-bus and 118-bus systems, with exhaustive enumeration, Genetic Algorithm, and Particle Swarm Optimization placement search, per-bus hosting-capacity sweeps, and short-circuit studies in pandapower."
+short_title: "Data-center loads on IEEE test grids"
+summary: "Four search methods selected bus 47 for a 50 MW data center on the IEEE 118-bus grid, with no line overloads."
+description: "Where can a data center connect with the least impact on the grid? The study checks voltages, line loading and fault currents on the IEEE 33-bus and 118-bus test systems."
+image_alt: "Paired bars show little change in the IEEE 118-bus voltage profile after adding a 50 MW load at bus 88."
 category: Power Systems Research
 group: power
 date_label: 2025 – 2026
-order: 2
+order: 4
 image: "/img/research/ieee118-voltage-profile.png"
 tools:
   - Python
@@ -70,15 +73,6 @@ evaluations, demonstrating that the objective formulation — not search luck �
 
 ![IEEE 118-bus voltage profile with the 50 MW load placed at the optimal bus 47](/img/research/ieee118-bus47.png)
 
-## Role in the Research Arc
+## From test grids to Virginia
 
-This stage established the constraint framework (0.95–1.05 pu, 100% loading limits, baseline-aware
-feasibility) and the optimizer-validation pattern later scaled to the 2,891-bus Virginia network,
-where exhaustive enumeration is impossible and the formulation evolves into mixed-integer nonlinear
-optimization with AC validation checks.
-
-## Engineering Significance
-
-Demonstrates power-flow-based feasibility engineering, optimization formulation and
-cross-validation, and disciplined treatment of baseline network weaknesses — the methodological
-foundation for the large-scale Virginia study.
+Checking each candidate bus gave us a reference result for the search algorithms. An earlier Virginia model with 2,891 buses extended this approach. In the [subsequent Virginia study](/projects/virginia-grid-datacenters/), we used a 10,405-bus regional model to make siting decisions and checked the proposed placements on the full 70,000-bus network.

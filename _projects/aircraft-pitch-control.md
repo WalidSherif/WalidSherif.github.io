@@ -1,9 +1,13 @@
 ---
 layout: project
 title: Aircraft Pitch System Control
-description: Classical-control design project for aircraft pitch dynamics using modeling, stability analysis, root locus, and PID tuning.
+short_title: "Aircraft pitch control"
+summary: "In Simulink, our PID controller limited overshoot to 7.5% and settled in 9.25 seconds."
+description: "A third-order model of aircraft pitch shows how controller gains affect overshoot, settling time and steady-state error."
+image_alt: "The simulated pitch response briefly overshoots the target, then settles at the commanded value."
 category: Controls
 group: controls
+work_type: Team project
 date_label: May 2025
 order: 11
 image: "/img/projects/advanced-control-aircraft.png"
@@ -21,6 +25,8 @@ highlights:
 result: "Designed and tuned a PID controller to improve aircraft pitch response and closed-loop stability."
 ---
 
-This project addressed the control of aircraft pitch dynamics through classical control methods. A mathematical model of the aircraft pitch system was analyzed to evaluate stability, transient response, and the need for feedback compensation.
+## Testing the controller
 
-A PID controller was then designed and tuned to meet the desired performance requirements. The final results were verified using simulation, with emphasis on improving response quality, reducing overshoot, and achieving stable closed-loop behavior.
+The design targets allowed up to 10% overshoot, 2 seconds of rise time and 10 seconds of settling time. In simulation, the tuned controller achieved a **0.413 s rise time**. Settling time was the closest to its limit, with **0.75 s** to spare.
+
+The results describe a step input to the linearized aircraft model.

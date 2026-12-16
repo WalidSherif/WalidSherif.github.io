@@ -1,9 +1,13 @@
 ---
 layout: project
 title: DC Motor Torque Control
-description: Electrical modeling and comparison of torque-control strategies for a shunt DC motor under different control methods.
+short_title: "Torque control for a shunt DC motor"
+summary: "At a given speed, reducing armature voltage shifts the torque curve downward without changing its slope."
+description: "The MATLAB model compares three ways to control torque in a shunt motor by adjusting field resistance, armature voltage or armature resistance."
+image_alt: "Four parallel torque–speed curves show progressively lower torque as armature voltage falls from 220 V to 88 V."
 category: Controls / Machines
 group: power-elec
+work_type: Team project
 date_label: May 2025
 order: 12
 image: "/img/projects/dc-motor-torque-control.png"
@@ -20,6 +24,8 @@ highlights:
 result: "Compared three DC-motor torque-control methods and evaluated their torque-speed performance trade-offs."
 ---
 
-This project studied torque-control behavior in a shunt DC motor through mathematical modeling and comparison of multiple control methods. The analysis focused on how electrical parameter changes influence torque-speed characteristics and operating regions.
+## Choosing a control method
 
-The results highlighted the differences between several practical control approaches and provided engineering insight into controllability, efficiency, and performance trade-offs in DC motor operation.
+Our MATLAB comparison showed that lowering armature voltage shifted the torque–speed curve while keeping its slope. This gave the most efficient of the three tested methods below rated speed.
+
+Adding armature resistance dissipated power in the external resistor. Weakening the field allowed operation above rated speed at the cost of available torque.

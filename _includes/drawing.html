@@ -1,0 +1,124 @@
+{% comment %}Concept sketches for the gallery. The detail pages contain the original study figures.{% endcomment %}
+{% assign file = include.item.path | split: "/" | last %}
+{% if file == "dc-hosting-capacity.md" %}
+  {% include one-line.html class="one-line--card" %}
+{% elsif file == "transmission-line-design.md" %}
+  <img src="{{ '/img/power_grid.webp' | relative_url }}" loading="lazy" width="1536" height="1024" alt="">
+{% else %}
+<svg viewBox="0 0 400 180" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+{% case file %}
+{% when "virginia-grid-datacenters.md" %}
+  <defs>
+    <g id="rack">
+      <path class="solid" d="M0 13 31 0 72 17V98L41 111 0 94Z"/>
+      <path class="shade" d="M0 13 41 30V111L0 94Z"/>
+      <path d="M41 30 72 17M0 13 31 0 72 17V98L41 111 0 94Z"/>
+      <g transform="translate(46 34) skewY(-23)" stroke-width="1.1">
+        {% for row in (0..6) %}
+          <g transform="translate(0 {{ row | times: 10 }})">
+            <rect width="21" height="7"/>
+            <path d="M3 3.5h8"/><circle class="hot" cx="17" cy="3.5" r="1.6"/>
+          </g>
+        {% endfor %}
+      </g>
+      <path d="m5 80 31 13m-31-9 31 13m-31-9 31 13" opacity=".6"/>
+    </g>
+  </defs>
+  <path class="fine" d="m8 77 102 42-41 17m-62-21 61 25 37-15m55 43 74-31 46 19 84-35m-127-15 67 28 48-20 45 18M220 34l39-16 96 40m-65 50 47-20 55 23M45 50l65 27"/>
+  <use href="#rack" x="103" y="47"/><use href="#rack" x="162" y="26"/><use href="#rack" x="221" y="47"/>
+  <g class="hot"><circle cx="69" cy="136" r="4"/><circle cx="280" cy="156" r="4"/><circle cx="337" cy="88" r="4"/><circle cx="259" cy="18" r="4"/></g>
+{% when "cad-project.md" %}
+  <defs>
+    <g id="rotor">
+      <circle r="69" class="guide"/>
+      <path class="solid" d="M-2 0 -5 126H5L2 0"/>
+      <g transform="rotate(9)">
+        {% for blade in (0..2) %}
+          <g transform="rotate({{ blade | times: 120 }})">
+            <path class="solid" d="M-2 0Q-4-42 1-69Q4-62 6-16L2 0Z"/>
+            <path class="fine" d="M0-1 1-65"/>
+          </g>
+        {% endfor %}
+      </g>
+      <circle class="hot" r="5"/>
+    </g>
+  </defs>
+  <g class="fine" opacity=".6">
+    <path d="M10 98H96Q128 98 154 73T216 48H390M-5 106H96Q128 106 154 81T216 56H335M42 114H96Q128 114 154 89T216 64H395M78 122H96Q128 122 154 97T216 72H370"/>
+    <path d="M16 154Q116 127 199 148T399 146M4 165Q130 135 202 157T398 152"/>
+  </g>
+  <use href="#rotor" transform="translate(88 109) scale(.46)"/>
+  <use href="#rotor" transform="translate(306 100) scale(.61) rotate(0)"/>
+  <use href="#rotor" transform="translate(191 83) scale(1.04)"/>
+{% when "power-electronics.md" %}
+  <path class="guide" d="M0 37H400M0 90H400M0 143H400M40 20V160M200 20V160M360 20V160"/>
+  <g id="positive-pulses">
+    <path d="M40 90h4V37h2v53h12V37h5v53h10V37h8v53h7V37h11v53h5V37h13v53h4V37h14v53h5V37h11v53h7V37h8v53h10V37h5v53h12V37h2v53h5"/>
+  </g>
+  <use href="#positive-pulses" transform="rotate(180 200 90)"/>
+  <path class="signal" d="M0 121C41 102 73 41 120 41S231 139 280 139 359 78 400 59"/>
+  <circle cx="200" cy="90" r="4" class="hot"/>
+{% when "cold-plate.md" %}
+  <path class="shade" d="m72 74 159-54 97 56v24l-159 55-97-57Z"/>
+  <path class="solid" d="m72 74 159-54 97 56-159 55Z"/>
+  <path d="M169 131v24M72 86l97 57 159-55"/>
+  <g transform="matrix(1 -.346 .76 .44 91 75)">
+    <path class="fine" d="M0 0H139V105H0Z"/>
+    <path stroke-width="6" d="M-15 11H114q16 0 16 11t-16 11H23Q8 33 8 44t15 11h91q16 0 16 11t-16 11H23Q8 77 8 88t15 11H155"/>
+    <path stroke-width="1.4" class="reverse" d="M-15 11H114q16 0 16 11t-16 11H23Q8 33 8 44t15 11h91q16 0 16 11t-16 11H23Q8 77 8 88t15 11H155"/>
+  </g>
+  <path class="signal" d="m25 106 43-15m-13-4 13 4-6 9M323 94l53-18-15-3m15 3-9 11"/>
+{% when "advanced-control.md" %}
+  <path class="guide" d="M21 42H379M21 136H379M55 20V155M199 20V155M345 20V155"/>
+  <path class="signal" stroke-dasharray="6 6" d="M15 136H55V42H199V136H345V42H399"/>
+  <path stroke-width="2.3" d="M15 136H55C79 136 69 27 103 27S131 46 151 46 163 42 199 42C222 42 218 151 248 151S276 131 299 131 314 136 345 136C371 136 361 27 396 27"/>
+  <circle class="hot" cx="103" cy="27" r="4"/><circle class="hot" cx="248" cy="151" r="4"/>
+{% when "power-system-analysis-tool.md" %}
+  <path d="M56 56H95M121 56H279M305 56H344M144 56V125H256V56M200 125V156M256 56H270V97"/>
+  <path stroke-width="4" d="M69 29V83M144 29V83M256 29V83M331 29V83M172 125H228"/>
+  <g class="signal"><path d="m193 149 7 7 7-7m56-59 7 7 7-7"/></g>
+  <g id="generator"><circle cx="38" cy="56" r="18"/><path d="M28 56c4-11 6-11 10 0s6 11 10 0"/><circle cx="102" cy="56" r="10"/><circle cx="114" cy="56" r="10"/></g>
+  <use href="#generator" transform="translate(400 0) scale(-1 1)"/>
+{% when "aerodynamics-project.md" %}
+  <path d="M94 104C92 69 158 61 224 79L313 110Q194 91 134 111C111 119 96 118 94 104Z" class="shade"/>
+  {% for line in (0..5) %}
+    <path class="fine" transform="translate(0 -{{ line | times: 9 }})" d="M0 91C70 90 83 55 163 60S308 100 400 98"/>
+    <path class="fine" transform="translate(0 {{ line | times: 9 }})" d="M0 105C66 104 108 130 157 115S309 121 400 118"/>
+  {% endfor %}
+  <path class="signal" d="M32 87 58 81l-8-4m8 4-6 7M300 87l35 8-6-7m6 7-8 4"/>
+{% when "machine-design.md" %}
+  <path class="guide" d="M46 97H355M155 15V170M263 30V158"/>
+  <defs>
+    <g id="gear">
+      <circle r="68" class="guide"/>
+      <circle r="60" class="shade"/>
+      {% for tooth in (1..20) %}<path class="solid" transform="rotate({{ tooth | times: 18 }})" d="M-7-59-5-69H5L7-59"/>{% endfor %}
+      <circle class="solid" r="41"/>
+      <circle r="16"/>
+      <circle class="hot" r="5"/>
+      {% for hole in (1..6) %}<circle transform="rotate({{ hole | times: 60 }})" cx="0" cy="29" r="7"/>{% endfor %}
+    </g>
+  </defs>
+  <use href="#gear" x="155" y="97"/><use href="#gear" transform="translate(263 97) scale(.65) rotate(9)"/>
+{% when "aircraft-pitch-control.md" %}
+  <path d="M27 114H371" class="guide"/>
+  <g transform="rotate(-12 197 103)">
+    <path class="shade" d="m85 100-26-38h15l37 30h144q22 0 33 11c53 8 33 19-12 19H162Q62 114 75 101Z"/>
+    <path class="solid" d="M211 105H178l-52 40h20ZM104 100H86L54 85H68Z"/>
+    <path stroke-dasharray="3 7" stroke-width="4" d="M126 102H256"/>
+    <path d="M265 98h14l10 7h-19Z"/>
+  </g>
+  <path class="signal" d="M347 113 Q346 82 331 61l-2 11m2-11 11 4"/>
+{% when "dc-motor-torque-control.md" %}
+  <g transform="translate(14 0)">
+    <path class="shade" d="M103 43H233a30 47 0 1 1 0 94H103Z"/>
+    <ellipse cx="103" cy="90" rx="30" ry="47" class="solid"/>
+    <ellipse cx="103" cy="90" rx="23" ry="37" class="fine"/>
+    <path d="M233 43a30 47 0 1 0 0 94M211 43a30 47 0 1 0 0 94"/>
+    <path class="solid" d="M226 80h82c11 0 11 20 0 20h-82c-9 0-9-20 0-20Z"/>
+    <path class="signal" d="M291 127c-19 36-53-61-22-77 12-6 21 7 24 17l-9-5m9 5 3-12"/>
+    <path class="fine" d="M68 90H32M316 90H350M144 51h48M149 61h34M152 71h27M154 81h24M154 91h24M154 101h24M152 111h27M149 121h34M144 131h48"/>
+  </g>
+{% endcase %}
+</svg>
+{% endif %}
